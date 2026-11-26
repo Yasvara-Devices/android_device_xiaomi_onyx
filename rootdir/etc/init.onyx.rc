@@ -307,14 +307,21 @@ on property:dev.bootcomplete=1
     chmod 0660 /sys/class/xm_power/charger/charger_partition/charger_partition_mishow
     start set_charger_poweroff_mode
 
-# Enable WLAN SSR recovery
+# Enable subsystem (ADSP/CDSP/MSS/WPSS) SSR recovery
 on property:persist.vendor.ssr.restart_level=ALL_ENABLE
     write /sys/kernel/cnss/recovery 3
+    write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0/recovery enabled
+    write /sys/devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc1/recovery enabled
+    write /sys/devices/platform/soc/4080000.remoteproc-mss/remoteproc/remoteproc2/recovery enabled
     write /sys/devices/platform/soc/97000000.remoteproc-wpss/remoteproc/remoteproc3/recovery enabled
 
-# Disable WLAN SSR recovery
+# Disable subsystem SSR recovery
 on property:persist.vendor.ssr.restart_level=ALL_DISABLE
     write /sys/kernel/cnss/recovery 0
+    write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0/recovery disabled
+    write /sys/devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc1/recovery disabled
+    write /sys/devices/platform/soc/4080000.remoteproc-mss/remoteproc/remoteproc2/recovery disabled
+    write /sys/devices/platform/soc/97000000.remoteproc-wpss/remoteproc/remoteproc3/recovery disabled
 
 on property:sys.boot_completed=1
     write /dev/kmsg "start qrtr-lookup after Boot completed "
