@@ -36,8 +36,8 @@ PRODUCT_SYSTEM_DEVICE := onyx
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="onyx_global-user 15 AQ3A.250226.002 OS3.0.7.0.WOLMIXM release-keys" \
-    BuildFingerprint=POCO/onyx_global/onyx:15/AQ3A.250226.002/OS3.0.7.0.WOLMIXM:user/release-keys \
+    BuildDesc="onyx_global-user 16 BP2A.250605.031.A3 OS3.0.303.0.WOLMIXM release-keys" \
+    BuildFingerprint=POCO/onyx_global/onyx:16/BP2A.250605.031.A3/OS3.0.303.0.WOLMIXM:user/release-keys \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
