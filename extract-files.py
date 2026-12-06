@@ -409,6 +409,13 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2-v34.so'
     ),
 
+    # Keep Wi-Fi scans and the connected AP out of the GNSS engine, so SUPL sessions to the
+    # carrier's server carry no Wi-Fi identifiers.
+    'odm/etc/izat_device.conf': blob_fixup()
+        .regex_replace(r'(?m)^FREE_WIFI_SCAN_INJECT=BASIC$', 'FREE_WIFI_SCAN_INJECT=DISABLED')
+        .regex_replace(r'(?m)^SUPL_WIFI=BASIC$', 'SUPL_WIFI=DISABLED')
+        .regex_replace(r'(?m)^WIFI_SUPPLICANT_INFO=BASIC$', 'WIFI_SUPPLICANT_INFO=DISABLED'),
+
     (
         'odm/etc/camera/enhance_motiontuning.xml',
         'odm/etc/camera/motiontuning.xml'

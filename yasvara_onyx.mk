@@ -79,9 +79,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     Rekam
 
-# SurfaceFlinger performance boost
+# SurfaceFlinger baseline uclamp floor (SPEC-0059: let ADPF boost dynamically; avoid pegging little cores)
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.surface_flinger.uclamp.min=135
+    ro.surface_flinger.uclamp.min=96
 
 # About phone (design/about-phone): this device's maintainer, and the camera sensors' real
 # megapixels per camera id (the HAL reports only the binned arrays, 13 and 5 MP).
@@ -101,8 +101,8 @@ PRODUCT_SYSTEM_PROPERTIES += \
     pm.dexopt.install-fast=speed-profile \
     pm.dexopt.bg-dexopt=speed-profile \
     pm.dexopt.first-use=speed-profile \
-    pm.dexopt.first-boot=speed-profile \
-    pm.dexopt.boot-after-ota=speed-profile \
+    pm.dexopt.first-boot=verify \
+    pm.dexopt.boot-after-ota=verify \
     pm.dexopt.ab-ota=speed-profile \
     dalvik.vm.dex2oat-filter=speed \
     dalvik.vm.image-dex2oat-filter=speed \

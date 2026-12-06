@@ -26,8 +26,27 @@
 #
 
 on init
-    write /sys/class/backlight/panel0-backlight/brightness 200
+    # Novatek NT38771 touch firmware lives at /lib/firmware/o10u in recovery ramdisk;
+    # expose directly at /lib/firmware/ and /vendor/odm/firmware/o10u for both TM & CSOT panels.
+    symlink /lib/firmware/o10u/novatek_nt38771_o10u_fw_tm.bin /lib/firmware/novatek_nt38771_o10u_fw_tm.bin
+    symlink /lib/firmware/o10u/novatek_nt38771_o10u_fw_csot.bin /lib/firmware/novatek_nt38771_o10u_fw_csot.bin
+    symlink /lib/firmware/o10u /vendor/odm/firmware/o10u
+    write /sys/class/backlight/panel0-backlight/brightness 8191
     setprop sys.usb.configfs 1
+
+on boot
+    # Pulih: copy pre-synced adb_keys from /metadata (<5ms, zero /data fsck!)
+    # and bring up root adbd immediately.
+    copy /metadata/yasvara/adb_keys /adb_keys
+    chmod 0644 /adb_keys
+    setprop service.adb.root 1
+    setprop sys.usb.config adb
+
+service recovery /system/bin/pulih
+    override
+    socket recovery stream 422 system system
+    seclabel u:r:recovery:s0
+    user root
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
@@ -38,6 +57,12 @@ on property:ro.boot.usbcontroller=*
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+    # Mount /metadata early (<5ms) for adb_keys, recovery_theme.bin & boot_canary.bin
+    mkdir /metadata 0775 root system
+    mount f2fs /dev/block/bootdevice/by-name/metadata /metadata ro
+    copy /metadata/yasvara/adb_keys /adb_keys
+    chmod 0644 /adb_keys
 
     # Load ADSP firmware for PMIC
     mkdir /firmware

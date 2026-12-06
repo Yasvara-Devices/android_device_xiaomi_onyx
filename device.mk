@@ -356,7 +356,8 @@ PRODUCT_PACKAGES += \
     set_charger_poweroff_mode.sh
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+    $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom \
+    $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 # IR
 PRODUCT_PACKAGES += \
@@ -506,7 +507,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
-    hardware/xiaomi
+    hardware/xiaomi \
+    vendor/yasvara/sdm-ext \
+    vendor/yasvara/sde-drm
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -649,3 +652,10 @@ PRODUCT_PACKAGES += \
 # Layang floating windows: freeform window management for WM core.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml
+
+# Yasvara Rust SDM extension: installs `/vendor/lib64/libsdmextension.so`
+# (`#![no_std]` Rust core + C++ ABI shim); vendor blob ships alongside as
+# `/vendor/lib64/libsdmextension_orig.so` (`onyx-vendor.mk`) for cold factory fallback.
+PRODUCT_PACKAGES += \
+    libsdmextension_yasvara \
+    libsdedrm_yasvara
