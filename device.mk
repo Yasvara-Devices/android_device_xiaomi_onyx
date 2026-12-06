@@ -242,7 +242,8 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer3-V3-ndk.vendor \
     vendor.qti.hardware.display.aiqe-V2-ndk.vendor  \
     vendor.qti.hardware.display.config-V12-ndk.vendor  \
-    vendor.qti.hardware.display.composer3-V1-ndk.vendor 
+    vendor.qti.hardware.display.composer3-V1-ndk.vendor \
+    vendor.qti.hardware.display.composer3-V3-ndk.vendor 
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -509,7 +510,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/common/libqti-perfd-client \
     hardware/xiaomi \
     vendor/yasvara/sdm-ext \
-    vendor/yasvara/sde-drm
+    vendor/yasvara/sde-drm \
+    vendor/yasvara/display-libs \
+    vendor/yasvara/sdm-stack
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -658,4 +661,17 @@ PRODUCT_COPY_FILES += \
 # `/vendor/lib64/libsdmextension_orig.so` (`onyx-vendor.mk`) for cold factory fallback.
 PRODUCT_PACKAGES += \
     libsdmextension_yasvara \
-    libsdedrm_yasvara
+    libsdedrm_yasvara \
+    libdisplaydebug_yasvara \
+    libsdmutils_yasvara \
+    libdrmutils_yasvara \
+    libhistogram_yasvara \
+    libqservice_yasvara \
+    libqdutils_yasvara \
+    libqdMetaData_yasvara \
+    libgpu_tonemapper_yasvara \
+    libdisplayconfig_qti_yasvara \
+    libsdmdal_yasvara \
+    libsdmcore_yasvara \
+    libsdmclient_yasvara \
+    composer_yasvara
