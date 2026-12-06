@@ -7,7 +7,7 @@
     <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
     <!-- Doze: support STATE_DOZE_SUSPEND (SDE_MODE_DPMS_LP2) in steady-state AOD -->
-    <bool name="doze_suspend_display_state_supported">true</bool>
+    <bool name="doze_suspend_display_state_supported">false</bool>
     <!-- Screen-off fingerprint: keep the panel in doze; the udfps handler raises the AOD
          brightness state so local HBM uses its doze command. -->
     <bool name="config_udfpsScreenOffPulseInDoze">true</bool>
