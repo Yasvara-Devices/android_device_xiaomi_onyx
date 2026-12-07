@@ -74,6 +74,8 @@ persist.log.tag.MIUS=W
 # Mixed-level: keep errors, drop the rest
 persist.log.tag.GPQeSE-HAL=E
 persist.log.tag.libbinder.IPCThreadState=E
+persist.log.tag.PAL=E
+persist.log.tag.AGM=E
 
 # Blob bugs that only ever emit the same unactionable error
 # (COMU "ar_osal_mutex is NULL", SmcInvoke "Invalid handle")

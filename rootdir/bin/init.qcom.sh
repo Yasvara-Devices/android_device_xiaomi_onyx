@@ -499,12 +499,16 @@ setprop ro.vendor.ril.mbn_copy_completed 1
 #current default minimum boot-time-default
 buildvariant=`getprop ro.build.type`
 case "$buildvariant" in
-    "userdebug" | "eng")
+    "eng")
         #set default loglevel to KERN_INFO
         echo "6 6 1 7" > /proc/sys/kernel/printk
         ;;
     *)
-        #set default loglevel to KERN_WARNING
-        echo "4 4 1 4" > /proc/sys/kernel/printk
+        #set default loglevel to KERN_WARNING (userdebug raises via init.yasvara-debug.rc when armed)
+        if [ "`getprop persist.yasvara.debug.logs`" = "1" ]; then
+            echo "6 6 1 7" > /proc/sys/kernel/printk
+        else
+            echo "4 4 1 4" > /proc/sys/kernel/printk
+        fi
         ;;
 esac

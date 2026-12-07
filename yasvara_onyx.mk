@@ -177,6 +177,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.traced.enable=0 \
     persist.traced_perf.enable=0 \
+    ro.logd.kernel=false \
     logd.logpersistd.enable=false \
     persist.logd.logpersistd=clear
 
