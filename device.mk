@@ -486,7 +486,8 @@ PRODUCT_PACKAGES += \
     android.frameworks.sensorservice@1.0.vendor \
     android.hardware.sensors-service.xiaomi-multihal \
     sensors.dynamic_sensor_hal \
-    sensors.xiaomi.v2
+    sensors.xiaomi.v2_yasvara \
+    libmiSensorCtrl
 
 # Touch (Yasvara Spec 0)
 PRODUCT_PACKAGES += \
