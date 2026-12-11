@@ -657,8 +657,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml
 
 # Yasvara Rust SDM extension: installs `/vendor/lib64/libsdmextension.so`
-# (`#![no_std]` Rust core + C++ ABI shim); vendor blob ships alongside as
-# `/vendor/lib64/libsdmextension_orig.so` (`onyx-vendor.mk`) for cold factory fallback.
+# (`#![no_std]` Rust core + C++ ABI shim). The proprietary
+# `/vendor/lib64/libsdmextension_orig.so` is no longer installed:
+# YAS_DISABLE_ORIG_FALLBACK makes GetOrigHandle() return nullptr, so the
+# strangler-fig orig lib is never dlopened.
 PRODUCT_PACKAGES += \
     libsdmextension_yasvara \
     libsdedrm_yasvara \
