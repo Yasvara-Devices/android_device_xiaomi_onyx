@@ -37,6 +37,7 @@ Run standalone, or let ``extract-files.py`` invoke it after an extract:
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -46,6 +47,14 @@ DEVICE_DIR = os.path.dirname(os.path.abspath(__file__))
 VENDOR_DIR = os.path.join(
     DEVICE_DIR, '..', '..', '..', 'vendor', 'xiaomi', 'onyx', 'proprietary'
 )
+RADIO_DIR = os.path.join(
+    DEVICE_DIR, '..', '..', '..', 'vendor', 'xiaomi', 'onyx', 'radio'
+)
+
+# Pinned HOS2 pre-fix keymaster TA required for RKP CSR v2 (0x3122).
+# Set PINNED_KEYMASTER_SHA256 from `sha256sum vendor/xiaomi/onyx/radio/keymaster.img`.
+PINNED_KEYMASTER_IMG = 'keymaster.img'
+PINNED_KEYMASTER_SHA256 = '91b27f885e093fd2d6517c90b677bc0f1046c997cd529a87562c2be3f1c89ba5'
 
 # Configs that list shared libraries to dlopen, as {path: [json keys to scan]}.
 # A key maps to either a list of strings or a dict of lists.
@@ -216,6 +225,21 @@ def check_required_props() -> list:
     return findings
 
 
+def check_pinned_keymaster() -> list:
+    path = os.path.join(RADIO_DIR, PINNED_KEYMASTER_IMG)
+    if not os.path.exists(path):
+        return [f'radio/{PINNED_KEYMASTER_IMG} is missing (required for RKP CSR v2 0x3122)']
+    if PINNED_KEYMASTER_SHA256:
+        with open(path, 'rb') as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        if digest != PINNED_KEYMASTER_SHA256:
+            return [
+                f'radio/{PINNED_KEYMASTER_IMG} sha256 mismatch: got {digest[:16]}..., '
+                f'want {PINNED_KEYMASTER_SHA256[:16]}... (HOS2 pre-fix TA required for RKP v2)'
+            ]
+    return []
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -242,6 +266,15 @@ def main() -> int:
     else:
         print('  OK   Load-bearing properties')
     findings += prop_findings
+
+    km_findings = check_pinned_keymaster()
+    if km_findings:
+        print('  WARN Pinned HOS2 keymaster TA:')
+        for f in km_findings:
+            print(f'         - {f}')
+    else:
+        print('  OK   Pinned HOS2 keymaster TA')
+    findings += km_findings
 
     # Informational: overriding a blob is legitimate, but a sync cannot touch it.
     for n in notes:
