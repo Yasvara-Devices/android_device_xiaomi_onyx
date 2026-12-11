@@ -493,6 +493,10 @@ PRODUCT_PACKAGES += \
     vendor.xiaomi.hw.touchfeature-service_yasvara \
     sensors.touch.detect_yasvara
 
+# Ultrasound proximity (Yasvara Spec 0)
+PRODUCT_PACKAGES += \
+    sensors.ultrasoundproximity_yasvara
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf
 

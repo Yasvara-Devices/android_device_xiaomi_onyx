@@ -3354,7 +3354,6 @@ odm/etc/sensors/config/sns_tilt_to_wake.json|05f1356f05daa5bec21eba6cd766558c6bb
 odm/etc/sensors/config/sns_transport_ppe.json|44bdb68353258f40356457b636ab39c5ed6db05d
 
 # Sensors ultrasound
-odm/lib64/sensors.ultrasoundproximity.so|a3c635f07b852a0c22eba1d319dbc86ab0b80754
 vendor/lib64/libultrasound_notify.so|0b53388407b794d47418ed45ba4cc5375cc84868
 
 # Soter
