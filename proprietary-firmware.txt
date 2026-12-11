@@ -13,7 +13,7 @@ featenabler.img;AB|89bb85ec4316d8ae1ee5cc6f106e7a8581dd76b6
 hyp.img;AB|ea1897aee607f5d003a8882af0a7cee034346487
 idmanager.img;AB|8a6a0273173da0e06c82186dc4c30b68452edb8a
 imagefv.img;AB|9ad639b23bddb45f68c3ae0107d2f4855e935215
-keymaster.img;AB|a82887fe522875c414ccdcce86be93d9bbbe16e6
+# keymaster.img;AB|605c452ea6d4528b839fe489fe90ebb64cef8d04  # DISABLED: using HOS2 keymaster (RKP v2 oracle pre-fix), do not re-extract/regenerate
 modem.img;AB|0a74b7f1bfe30c887294d0a26239d60892fd84c6
 modemfirmware.img;AB|7f81fb2789e0652f75e5e62c8b61aab58755e6d9
 multiimgqti.img;AB|2a5602cdc130e2659af90d9b656a106a45dd8dd4
