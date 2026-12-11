@@ -3496,7 +3496,6 @@ vendor/etc/init/init.time_daemon.rc|b253ca2a498757e14e1d7a051bf504ae09218f51
 vendor/lib64/libtime_genoff.so|06445422350e054082c7a98048cff800bd69c705
 
 # Touchfeature
-odm/bin/hw/vendor.xiaomi.hw.touchfeature-service|febc2d894c8134951c38c6dab6bebf666e0379dc|4347c94d9fba82fbe19ad94efea870ae9ccc97ae
 odm/bin/toucheventcheck|b2488110cee3e858d658970c7a7b5a084d2c3d3b
 odm/etc/init.panel_info.sh|c5c66cce8a59ee0d2cfdeccec6c4a28e833cb97e
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|c3228eefd4ab1757eb04636ce0f839fe02df19cc|2c640d5fb3db30cac504571255dab714547d8709
@@ -3510,7 +3509,6 @@ odm/lib64/libtouchreport.so|c04515239eb9d34553b2ba5dee57898c553dd113
 odm/lib64/libtouchreport_alg.so|46b8e85acac95d2d623b6904b7f7a9d7866e567f
 odm/lib64/libtouchreport_hal.so|871aded7c149865977795382144bfea0b9c2e177
 odm/lib64/libtouchreport_sensor.so|b19e0043b279f041fbeaf5056a0872e1bdebb538
-odm/lib64/sensors.touch.detect.so|01335df54511e5533631163c51078640a23bd685
 
 # Touchscreen
 odm/firmware/nvt_run_selftest_get_result_data_sample.bat|f9cd0153751d38e09366529e3a61f655b34f5133

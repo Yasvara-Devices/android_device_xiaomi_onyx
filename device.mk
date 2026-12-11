@@ -488,6 +488,11 @@ PRODUCT_PACKAGES += \
     sensors.dynamic_sensor_hal \
     sensors.xiaomi.v2
 
+# Touch (Yasvara Spec 0)
+PRODUCT_PACKAGES += \
+    vendor.xiaomi.hw.touchfeature-service_yasvara \
+    sensors.touch.detect_yasvara
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf
 
