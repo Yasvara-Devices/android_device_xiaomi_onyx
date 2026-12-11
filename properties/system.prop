@@ -68,7 +68,6 @@ persist.log.tag.SDM=W
 persist.log.tag.MiDisplayDM=W
 persist.log.tag.KeyguardViewMediator=I
 persist.log.tag.android.hardware.secure_element-service.qti=W
-persist.log.tag.libsensor-boledalgo=W
 persist.log.tag.MIUS=W
 
 # Mixed-level: keep errors, drop the rest

@@ -4,7 +4,6 @@
 dontaudit vendor_cacertservice_app default_prop:file read;
 dontaudit vendor_qtidataservices_app default_prop:file read;
 dontaudit vendor_timeservice_app default_prop:file read;
-dontaudit vendor_hal_citsensorservice_xiaomi_default default_prop:file read;
 
 # Camera HAL reads default_prop during init - suppress harmless denial
 dontaudit hal_camera_default default_prop:file r_file_perms;
