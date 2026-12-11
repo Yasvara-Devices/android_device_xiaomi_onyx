@@ -497,6 +497,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     sensors.ultrasoundproximity_yasvara
 
+# DisplayFeature (Yasvara Spec 0)
+PRODUCT_PACKAGES += \
+    displayfeature_yasvara \
+    libdisplayfeature_yasvara \
+    libdisplayfeatureservice_yasvara
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf
 
