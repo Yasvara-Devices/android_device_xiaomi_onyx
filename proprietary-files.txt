@@ -234,12 +234,6 @@ vendor/lib64/libcdsprpc.so|67e3ce1e80386686ffe738ddf2d1e29e81e931a6
 vendor/lib64/libmdsprpc.so|99e5fb22e778ce94aa4620df211cc489db2154fe
 vendor/lib64/libsdsprpc.so|131dddd27a5a0def3c8412eeb700d7112d3d857f
 
-# CIT Sensor
-odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl|d025d24e18d0905731e46cdf87a4709f342768b3|a386916863c1f6b940eaf71d360067897f2211af
-odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc|2dc348fb84e152c93fd3c52a645b9c322a9b54a4
-odm/etc/vintf/manifest/vendor.xiaomi.sensor.citsensorservice.aidl.xml|8eee89d1f36839a1b76960d957c0dba135abddc6
-odm/lib64/libclient2slpi.notifier.so|2679a2a434ca3546b81cc45efb052b80e0237d2b
-vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so|702db265815621008962e69f268093cdd77340c4
 
 # CNE
 vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink|7df03d6371feed5cab03c6672b5dd5b8d1755bea
@@ -2268,7 +2262,6 @@ vendor/lib64/libhdrdynamicootf.so|c4dd3cc60a93ffef6ce460045711509e43b8038f
 vendor/lib64/libhdrvivid.so|d86f9495c8cb5524f2c14d6f3b030212c95ea8f6
 
 # Display (HWC)
-vendor/bin/hw/vendor.qti.hardware.display.composer-service;DISABLE_DEPS|8d90c59b396cfbff95f47ec79ca527db5f0c47a1|fa0f4a4a0ddc6eebcf30c0068bcfbc8c7b9280ed
 vendor/bin/qdcmss|b8ba2892d9c06c776cdfa6f59c22522ecb40d818
 vendor/etc/init/qdcmss.rc|53d78d686678c4f923a9ec4ace7d4d3575b13788
 vendor/etc/init/vendor.qti.hardware.display.composer-service.rc:vendor/etc/init/vendor.qti.hardware.display.composer-service_xiaomi.rc|872f0bd25800805d5638c448d6bf868cc3c7f608
@@ -2300,9 +2293,6 @@ vendor/lib64/libqdcm-mode-parser.so|96aa52d54a1aa6636d8978bb979ea0a3beef2558
 vendor/lib64/libqdutils.so|96a81c1229286630845f6534eaee29d18ba47b3e
 vendor/lib64/libqservice.so|28fcec4c685c40c95147c91086138a47b55131d7
 vendor/lib64/libsdm-brightnessaware-parser.so|73a0a3e2aef0e6dd13992e87efcf99cb6a64f582
-vendor/lib64/libsdmclient.so|c0988c763323394bdeb809d6ca2248b0bbdfb6ae|4b8f0d64408436b2f020715e3a6e2055ae17a537
-vendor/lib64/libsdmcore.so|601c602196dbd05855461030b0f4c4ad93197979
-vendor/lib64/libsdmdal.so|7a3f0bd0c6523bfdbf58d0f013669f53197dd3e5
 vendor/lib64/libsdmutils.so|40db3932d0d07eaad9c06555bb747d52dc8841d3
 vendor/lib64/libsnapdragoncolor-manager.so|762703b27c7909215f4669c9f9e10af589dd9a62
 vendor/lib64/libsnapdragoncolor-qdcm.so|fea1c5e5d46f88e9aa14e2284fd8ab12078f2390
@@ -2327,7 +2317,6 @@ vendor/lib64/libsdedrm.so|9d26e7aab8b3f8c48bc8284da5debc5aca4c2c84
 vendor/lib64/libsdm-color.so|9be4c550a0ab19a11e215e2fc831cc76f4c7aea5
 vendor/lib64/libsdm-colormgr-algo.so|726eddb7429d9729479cbfd6aac84517845a2915
 vendor/lib64/libsdm-disp-vndapis.so|b0b28adb7495e0750e691b7a4ac5d92ed8485713
-vendor/lib64/libsdmextension.so|c4c985151a04f2f4bc18fe39cf716387360b7531
 vendor/lib64/libtestutils.so|457ed0b7cb83439419c06dfb8d79db24724e6515
 vendor/lib64/libtinyxml2_1.so|b4d79225ca3b51a8c4cb356ee1154af1a8eda123
 vendor/lib64/libvmfilexfer.so|cc7397675014a2bcbebefad82b136a330e72c1a9

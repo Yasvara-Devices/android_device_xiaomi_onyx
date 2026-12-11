@@ -395,20 +395,6 @@ blob_fixups: blob_fixups_user_type = {
             'android.hardware.sensors-V3-ndk.so'
     ),
 
-    'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl': blob_fixup()
-        .replace_needed(
-            'android.hardware.graphics.common-V5-ndk.so',
-            'android.hardware.graphics.common-V7-ndk.so'
-        )
-        .replace_needed(
-            'android.hardware.sensors-V2-ndk.so',
-            'android.hardware.sensors-V3-ndk.so'
-        )
-        .replace_needed(
-            'libtinyxml2.so',
-            'libtinyxml2-v34.so'
-    ),
-
     # Keep Wi-Fi scans and the connected AP out of the GNSS engine, so SUPL sessions to the
     # carrier's server carry no Wi-Fi identifiers.
     'odm/etc/izat_device.conf': blob_fixup()
@@ -544,7 +530,6 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/camera/plugins/com.xiaomi.plugin.offlineyuvsplit.so',
         'odm/lib64/libmiXmlParser.so',
         'vendor/bin/hw/vendor.qti.camera.provider-service_64',
-        'vendor/bin/hw/vendor.qti.hardware.display.composer-service',
         'vendor/bin/poweropt-service',
         'vendor/lib64/libaodoptfeature.so',
         'vendor/lib64/libapengine.so',
@@ -555,7 +540,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libmicamera_aidl_provider.so',
         'vendor/lib64/libpowercore.so',
         'vendor/lib64/libpsmoptfeature.so',
-        'vendor/lib64/libsdmclient.so',
         'vendor/lib64/libsimulation.so',
         'vendor/lib64/libstandbyfeature.so',
         'vendor/lib64/soundfx/libquasar.so'
@@ -898,12 +882,6 @@ blob_fixups: blob_fixups_user_type = {
     'odm/lib64/libtouchreport_alg.so': blob_fixup()
         .call(blob_fixup_elf_u32_symbol, 'alg_log_level', 1, need_tmp_dir=False),
 
-    'odm/lib64/libclient2slpi.notifier.so': blob_fixup()
-        .call(
-            blob_fixup_silence_log_by_string,
-            ['Sensor: notify citsensorservice to trigger cwb'],
-            need_tmp_dir=False,
-        ),
 
     'vendor/lib64/libgrallocutils.so': blob_fixup()
         .call(

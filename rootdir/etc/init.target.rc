@@ -73,9 +73,9 @@ on init
     chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
     start logd
 
-    # Under-display-ALS content writeback (triggerCwbThread in libclient2slpi.notifier.so,
-    # loaded inside composer). Must be set here: odm build.prop loads after
-    # /vendor/build.prop, and the composer (early_hal) reads this once at startup.
+    # Under-display-ALS content writeback (CWB) for the SLPI ALS compensation path.
+    # Must be set here: odm build.prop loads after /vendor/build.prop, and the
+    # composer (early_hal) reads this once at startup.
     #
     # This was previously 0 to stop the ~8 captures/sec storm, but that breaks auto-
     # brightness. The ALS sits under the panel at (762,115), so SLPI subtracts the screen's
@@ -88,7 +88,7 @@ on init
     # straight at the sensor still read 50. That maps to 3.5-85 nits across the entire
     # range, so the screen could never get bright and auto-brightness looked dead.
     #
-    # Keep at 1. If the capture rate becomes a power concern, gate the notifier on
+    # Keep at 1. If the capture rate becomes a power concern, gate CWB on
     # adaptive-brightness state rather than disabling it outright.
     setprop vendor.display.enable_cwb_notify_sensor 1
 
