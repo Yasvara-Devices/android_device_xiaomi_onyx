@@ -662,6 +662,7 @@ PRODUCT_COPY_FILES += \
 # YAS_DISABLE_ORIG_FALLBACK makes GetOrigHandle() return nullptr, so the
 # strangler-fig orig lib is never dlopened.
 PRODUCT_PACKAGES += \
+    yasvara-alsd \
     libsdmextension_yasvara \
     libsdedrm_yasvara \
     libdisplaydebug_yasvara \
