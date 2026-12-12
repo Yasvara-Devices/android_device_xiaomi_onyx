@@ -21,8 +21,6 @@ attribute dvs_aidl;
 attribute hal_aidl_dms_client;
 attribute hal_aidl_dms_server;
 
-# Hypsys
-attribute hal_hypsys_vendor_service_client;
 # Micharge
 attribute hal_micharge;
 attribute hal_micharge_server;
