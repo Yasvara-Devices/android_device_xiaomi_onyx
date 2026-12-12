@@ -2073,7 +2073,6 @@ odm/lib64/camera/com.qti.sensormodule.onyx_sunny_ov20b40_front_ii.bin|c27c6b4dfe
 odm/lib64/camera/com.qti.sensormodule.onyx_aac_imx882_wide_ii.bin|a7744a5e6b25b97185495a6dc67b0fbc9a0b97a0
 
 # Charger
-vendor/bin/batterysecret|6f2e259705002adc33373f6b257b8a7bd1b39353
 vendor/etc/init/hw/init.batterysecret.rc|a68afdaa49490ca1f79ace574f124937cb3006bd
 
 # Computer vision
@@ -2810,7 +2809,6 @@ vendor/lib64/libperipheral_client.so|543651f56f2b975c2ff2a36ab0003d9bd163f3fb
 system_ext/app/PowerOffAlarm/PowerOffAlarm.apk|8b2b9ac8f13450f6c46b313303a749be4b840c63
 system_ext/framework/vendor.qti.hardware.alarm-V1.0-java.jar|b80151be504971e00800333f37fdeee052354d08
 vendor/bin/hw/vendor.qti.hardware.alarm-service|d5264c87bec9e80a2831b120936cf08f3bab7589
-vendor/bin/power_off_alarm|b99594e1f76a2f86996de60222704fa6ea26017d
 vendor/etc/init/vendor.qti.hardware.alarm-service.rc|9cec6923bbbb67e177b3cc0bfaf5eff0897a8143
 vendor/etc/vintf/manifest/vendor.qti.hardware.alarm.xml|945ee1c1dc7402ffb00571464df7188f2b20fbe8
 vendor/lib64/hw/vendor.qti.hardware.alarm-impl.so|037678518cc9acc9074c978a259beb9fe0cd96cb

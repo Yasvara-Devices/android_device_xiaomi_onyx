@@ -672,6 +672,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml
 
+# Charging
+PRODUCT_PACKAGES += \
+    batterysecret \
+    power_off_alarm
+
 # Yasvara Rust SDM extension: installs `/vendor/lib64/libsdmextension.so`
 # (`#![no_std]` Rust core + C++ ABI shim). The proprietary
 # `/vendor/lib64/libsdmextension_orig.so` is no longer installed:
