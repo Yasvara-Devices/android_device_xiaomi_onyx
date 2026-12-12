@@ -116,9 +116,12 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl@1.2.vendor \
     libcodec2_soft_common.vendor
 
-# Dolby: the native AIDL DAX3 stack from the stock blobs. The DAP runs on the audio DSP; the
-# effect library only carries parameters, and vendor.dolby.dms.service is its parameter
-# store. Controlled by NadaService (Laras > Sound).
+# Yasvara HW-DSP (replaces proprietary Dolby DAP/DMS userspace control plane).
+# Prebuilt Dolby Codec2 (DDP/AC-4) and Dolby Vision remain intact.
+PRODUCT_PACKAGES += \
+    libhwdapaidl_yasvara \
+    libdmshal
+
 DOLBY_VENDOR := vendor/xiaomi/onyx/proprietary
 PRODUCT_COPY_FILES += \
     $(DOLBY_VENDOR)/vendor/bin/hw/vendor.dolby.media.c2-default-service-dax:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.dolby.media.c2-default-service-dax \
@@ -131,34 +134,15 @@ PRODUCT_COPY_FILES += \
     $(DOLBY_VENDOR)/vendor/lib64/libdeccfg.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdeccfg.so \
     $(DOLBY_VENDOR)/vendor/lib64/libcodec2_soft_ac4dec.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_soft_ac4dec.so \
     $(DOLBY_VENDOR)/vendor/lib64/libcodec2_soft_ddpdec.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_soft_ddpdec.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdmshal.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdmshal.so \
     $(DOLBY_VENDOR)/vendor/lib64/libdapparamstorage.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdapparamstorage.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdlbdsservice.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdlbdsservice.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdlbpreg.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdlbpreg.so \
-    $(DOLBY_VENDOR)/vendor/lib64/vendor.dolby.dms-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.dolby.dms-V1-ndk.so \
-    $(DOLBY_VENDOR)/vendor/lib64/vendor.dolby.hardware.dms@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.dolby.hardware.dms@2.0.so \
     $(DOLBY_VENDOR)/vendor/lib64/soundfx/libmiwndnsprocessingaidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libmiwndnsprocessingaidl.so \
-    $(DOLBY_VENDOR)/vendor/lib64/soundfx/libhwdapaidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libhwdapaidl.so \
-    $(DOLBY_VENDOR)/vendor/lib64/soundfx/libdlbvolaidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libdlbvolaidl.so \
-    $(DOLBY_VENDOR)/vendor/lib64/soundfx/libswspatializeraidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libswspatializeraidl.so \
-    $(DOLBY_VENDOR)/vendor/lib64/soundfx/libswgamedapaidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libswgamedapaidl.so \
     $(DOLBY_VENDOR)/vendor/etc/init/vendor.dolby.media.c2-default-service-dax.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2-default-service-dax.rc \
     $(DOLBY_VENDOR)/vendor/etc/media_codecs_dolby_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_audio.xml \
-    $(DOLBY_VENDOR)/vendor/etc/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
-    $(DOLBY_VENDOR)/vendor/etc/dolby/dax-default-spatializer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default-spatializer.xml \
-    $(DOLBY_VENDOR)/odm/etc/dolby/dax-default.xml:$(TARGET_COPY_OUT_ODM)/etc/dolby/dax-default.xml \
-    $(DOLBY_VENDOR)/odm/etc/dolby/dax-default-spatializer.xml:$(TARGET_COPY_OUT_ODM)/etc/dolby/dax-default-spatializer.xml \
     $(DOLBY_VENDOR)/odm/etc/surfaceflinger/dolby_vision.cfg:$(TARGET_COPY_OUT_ODM)/etc/surfaceflinger/dolby_vision.cfg \
     $(DOLBY_VENDOR)/odm/vendor/etc/dolby_vision.cfg:$(TARGET_COPY_OUT_ODM)/vendor/etc/dolby_vision.cfg \
     $(DOLBY_VENDOR)/odm/bin/hw/dvs-aidl-service:$(TARGET_COPY_OUT_ODM)/bin/hw/dvs-aidl-service \
     $(DOLBY_VENDOR)/odm/etc/init/dvs-aidl-service.rc:$(TARGET_COPY_OUT_ODM)/etc/init/dvs-aidl-service.rc \
     $(DOLBY_VENDOR)/odm/vendor/persist/display/dolby_vision.cfg:$(TARGET_COPY_OUT_ODM)/vendor/persist/display/dolby_vision.cfg
-
-# The Dolby parameter daemon, with the device's own init file. Its VINTF entry is merged
-# through DEVICE_MANIFEST_FILE in BoardConfig.mk.
-PRODUCT_COPY_FILES += \
-    $(DOLBY_VENDOR)/vendor/bin/hw/vendor.dolby.dms.service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.dolby.dms.service \
-    $(LOCAL_PATH)/dolby/dms-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dms-service.rc
 
 # Dolby Vision - VINTF manifest is installed as a fragment (/odm/etc/vintf/manifest/dvs-aidl-service.xml) via vendor blobs
 

@@ -67,9 +67,7 @@
 /sys/devices/virtual/mi_display/disp_feature/disp-DSI-+[0-1](/.*)? u:object_r:vendor_sysfs_displayfeature:s0
 
 # Dolby
-/data/vendor/dolby(/.*)?                            u:object_r:dolby_data_file:s0
 /odm/bin/hw/dvs-aidl-service u:object_r:dvs_aidl_default_exec:s0
-/vendor/bin/hw/vendor\.dolby\.dms\.service u:object_r:hal_aidl_dms_default_exec:s0
 /vendor/bin/hw/vendor\.dolby\.media\.c2-default-service-dax u:object_r:mediacodec_exec:s0
 
 # Fingerprint

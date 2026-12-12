@@ -6,16 +6,7 @@
             <instance>xiaomi</instance>
         </interface>
     </hal>
-    <!-- Dolby DMS/DVS: services removed from system, but vendor manifest still
-         declares these HALs. Entries MUST remain here as optional="true" to pass
-         VINTF compatibility check at build time. -->
-    <hal format="aidl" optional="true">
-        <name>vendor.dolby.dms</name>
-        <interface>
-            <name>IDms</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
+    <!-- Dolby DVS: vendor manifest declares this HAL as optional="true". -->
     <hal format="aidl" optional="true">
         <name>vendor.dolby.dvs</name>
         <interface>

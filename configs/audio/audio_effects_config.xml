@@ -19,11 +19,8 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <!-- <library name="quasar" path="libquasar.so"/> -->
         <library name="miwns_processing" path="libmiwndnsprocessingaidl.so"/>
         <!-- <library name="v4a_re" path="libv4a_re.so"/> -->
-        <!-- ===== DOLBY DAX3 (native AIDL stack) — backend=aidl ===== -->
+        <!-- Yasvara HW-DSP (native AIDL tunneled Hexagon ADSP effect) -->
         <library name="dap_hw" path="libhwdapaidl.so"/>
-        <library name="dvl" path="libdlbvolaidl.so"/>
-        <library name="dlb_spatializer" path="libswspatializeraidl.so"/>
-        <library name="dlb_gamedap" path="libswgamedapaidl.so"/>
     </libraries>
 
     <effects>
@@ -76,28 +73,12 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <effect name="miwns" library="miwns_processing" uuid="7e384a3b-7850-4a64-a097-884250d8a837"/>
         <!--ViPER4Android-->
         <!-- <effect name="v4a_standard" library="v4a_re" uuid="90380da3-8536-4744-a6a3-5731970e640f" typeSameAsUuid="true"/> -->
-        <!-- ===== DOLBY DAX3 (native AIDL stack) — backend=aidl =====
-             dap_hw (UUID 9d4921da) is the DAP the dolby control app attaches to on
-             session 0 (global output mix). App is the sole owner of enable/disable. -->
+        <!-- Yasvara HW-DSP (UUID 9d4921da) attaches on session 0 (global output mix) -->
         <effect name="dap_hw" library="dap_hw" uuid="9d4921da-8225-4f29-aefa-39537a04bcaa"/>
-        <effect name="dlb_music_listener" library="dvl" uuid="40f66c8b-5aa5-4345-8919-53ec431aaa98"/>
-        <effect name="dlb_ring_listener" library="dvl" uuid="21d14087-558a-4f21-94a9-5002dce64bce"/>
-        <effect name="dlb_alarm_listener" library="dvl" uuid="6aff229c-30c6-4cc8-9957-dbfe5c1bd7f6"/>
-        <effect name="dlb_spatializer" library="dlb_spatializer" uuid="ccd4cf09-a79d-46c2-9aae-06a1698d6c8f"/>
-        <effect name="dlb_gamedap" library="dlb_gamedap" uuid="3783c334-d3a0-4d13-874f-0032e5fb80e2"/>
-        <!-- ===== DOLBY END ===== -->
     </effects>
 
     <postprocess>
         <stream type="music">
-            <!-- Dolby Volume Leveler listener (libdlbvolaidl.so, UUID 40f66c8b) is left UNWIRED.
-                 Reason: Attaching a 2nd DAP-type effect (dlb_music_listener, TYPE 9d4921da) alongside
-                 the global DAP (dap_hw, TYPE 9d4921da) on the music stream triggers Qualcomm GEF driver
-                 (libqtigefar.so) single DAP-group session conflicts. GEF caches live DAP parameter writes
-                 (profiles, EQ, bass, virtualizer) and decouples live updates until music audio is paused/resumed.
-                 Leaving this listener unwired preserves 100% REAL-TIME live parameter switching across all
-                 Dolby Atmos profiles & settings without audio interruption. -->
-            <!-- <apply effect="dlb_music_listener"/> -->
         </stream>
     </postprocess>
     <preprocess>
