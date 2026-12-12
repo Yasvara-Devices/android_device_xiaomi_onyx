@@ -22,10 +22,6 @@ vendor.dolby.dvs.IDvs/default u:object_r:dvs_aidl_service:s0
 # Fingerprint
 vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object_r:vendor_hal_fingerprint_service_xiaomi:s0
 
-# HypSys
-xiaomi.system.hypsys.common.IHypSysSsi/default            u:object_r:hal_hypsys_vendor_service:s0
-xiaomi.system.hypsys.common.IHypSysSsiIntl/default            u:object_r:hal_hypsys_vendor_service:s0
-
 # Media
 android.hardware.media.c2.IComponentStore/vendor0_software                   u:object_r:hal_codec2_service:s0
 android.hardware.media.c2.IComponentStore/xiaomi                   u:object_r:hal_codec2_service:s0
@@ -33,8 +29,6 @@ vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default             
 
 # MiSys
 vendor.xiaomi.hardware.misys.common.IMiSysImpl/default     u:object_r:hal_misys_vendor_service:s0
-vendor.xiaomi.hardware.misys.common.IHypSysIntl/default    u:object_r:hal_misys_vendor_service:s0
-vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default      u:object_r:hal_misys_vendor_service:s0
 
 # Touchfeature
 vendor.xiaomi.hw.touchfeature.ITouchFeature/default          u:object_r:hal_touchfeature_xiaomi_service:s0

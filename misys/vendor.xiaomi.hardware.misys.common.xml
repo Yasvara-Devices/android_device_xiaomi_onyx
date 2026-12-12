@@ -2,7 +2,6 @@
     <hal format="aidl">
         <name>vendor.xiaomi.hardware.misys.common</name>
         <version>3</version>
-        <fqname>IHypSysIntl/default</fqname>
         <fqname>IMiSysImpl/default</fqname>
     </hal>
 </manifest>

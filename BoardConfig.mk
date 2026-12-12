@@ -113,8 +113,7 @@ DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/hidl/manifest.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/configs/sun/manifest_audio_qti_services.xml \
-    $(DEVICE_PATH)/misys/vendor.xiaomi.hardware.misys.common.xml \
-    $(DEVICE_PATH)/misys/manifest_blackbox.xml
+    $(DEVICE_PATH)/misys/vendor.xiaomi.hardware.misys.common.xml
 
 # HWUI
 HWUI_COMPILE_FOR_PERF := true

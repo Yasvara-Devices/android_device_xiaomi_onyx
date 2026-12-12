@@ -285,9 +285,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
 
-# Hypsy
+# MiSys / HypSys (Yasvara Spec 0)
 PRODUCT_PACKAGES += \
-    xiaomi.system.hypsys.common-service-dummy
+    hypsys_vendor_yasvara
 
 # MiSys (HypSys) vendor HAL - stages MiuiCamera's watermark layout/assets into
 # /data/vendor/camera/watermarks for the MIVI watermark plugin to read.
@@ -502,7 +502,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     displayfeature_yasvara \
     libdisplayfeature_yasvara \
-    libdisplayfeatureservice_yasvara
+    libdisplayfeatureservice_yasvara \
+    vendor.xiaomi.hardware.displayfeature_aidl-service_yasvara
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf

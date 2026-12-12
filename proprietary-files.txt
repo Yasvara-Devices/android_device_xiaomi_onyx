@@ -2370,7 +2370,6 @@ odm/lib64/libsdr2hdr.so|3d39d61b52f8477d5ee58ca773b7ec126bc6aa98|ece066717326047
 odm/lib64/libsre.so|f6f5e941e13778e5e86380c9022645afe2b40859|2b878209349e316073c44dbd7c6100848717fcf7
 odm/lib64/libtruetone.so|59282ceab867e095a12b9dae9f9cfc14552aef38|543fa7aa5c172dcdcb0c0fcf7bcae11c872939df
 odm/lib64/libvideomode.so|42c407ee36ffbc3f8de21c32017ae4b66262b2f0|f1c3b0795a9ce5fbaded5e0a82cb20ae159f8228
-vendor/bin/hw/vendor.xiaomi.hardware.displayfeature_aidl-service|627a33e75937ccd3a5b2dcba24aafb5d75a329d5
 vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc|e34865df06a422423c4da83105b971d238a6d134
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml|4d00536298d9f063a25d28d183e6adfd0a270095
 vendor/lib64/libqdMetaData.so|0042e073b27ce736b78e1574e147b620ef49d8ea
@@ -2756,10 +2755,7 @@ odm/etc/display/sm8735_sr_5x_y384x640.dlc|e8171d2ff14e781020d141f75b793310e96510
 odm/etc/display/sm8735_sr_5x_y640x384.dlc|a7a81a79a2245a1df5a337d32b3e23aa70591033
 vendor/lib64/libqcodec2_srfilter.so|19334def49a9d0b097348385011ae9a47992320c
 
-vendor/bin/hypsys_vendor|88555d90f86ba1f067654eb0d23b70fa7dc220be
-vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so|799fbe7ea44da5e0dad744158188818db9715e90
 vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so|ce8995b6f1679a1dfaa8cde30c6c8604ebb49d4b
-vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so|5d5a1eab3f7a9602f5d6c1d7fae3022226875e82
 # NFC
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf|47ab12045fc7597f91ad9516d97cbbff8d692808
 odm/etc/libnfc-nxp.conf:vendor/etc/libnfc-nxp.conf|ff55d99bac684c2334d57ad0258f11521fee9692
