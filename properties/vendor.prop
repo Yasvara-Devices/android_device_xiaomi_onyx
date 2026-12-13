@@ -319,9 +319,10 @@ vendor.gralloc.enable_logs=0
 vendor.gralloc.enable_snapalloc=1
 
 # HWUI
-debug.hwui.target_cpu_time_percent=30
+debug.hwui.target_cpu_time_percent=65
 debug.hwui.use_hint_manager=true
 debug.sf.enable_adpf_cpu_hint=true
+debug.hwui.initialize_gl_always=true
 
 # HWUI Vulkan backend — Adreno 825/830 supports Vulkan 1.3
 # CRITICAL (SPEC-0059): MUST be `skiavkthreaded` (not `skiavk`) so SkiaRenderEngine enables
@@ -522,7 +523,6 @@ ro.input.resampling=0
 #  which is disabled above due to HWC overlay-path corruption on onyx)
 debug.graphics.angle.developeroption.enable=true
 renderthread.skia.reduceopstasksplitting=true
-debug.hwui.use_gpu_pixel_buffers=true
 
 # Treat these packages as privileged camera clients (larger JPEG buffers, relaxed
 # sensor-pixel-mode checks). Real 50MP lives on camera id 5 and needs no help here.
