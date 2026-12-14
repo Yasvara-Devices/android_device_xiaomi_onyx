@@ -69,7 +69,7 @@
             "Path": "/proc/sys/walt/sched_busy_hyst_ns",
             "Values": [
                 "0",
-                "39"
+                "39000000"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -108,8 +108,9 @@
             "Path": "/sys/kernel/msm_performance/parameters/cpu_max_freq",
             "Values": [
                 "0:9999999 1:9999999 2:9999999 3:9999999 4:9999999 5:9999999 6:9999999 7:9999999",
-                "0:1632000 1:1632000 2:1286400 3:1286400 4:1286400 5:2208000 6:2208000 7:1670400",
                 "0:2016000 1:2016000 2:3014400 3:3014400 4:3014400 5:2803200 6:2803200",
+                "2:3014400 3:3014400 4:3014400",
+                "2:2016000 3:2016000 4:2016000",
                 "2:1056000 3:1056000 4:1056000"
             ],
             "DefaultIndex": 0,
@@ -319,7 +320,7 @@
             "Path": "/sys/devices/system/cpu/cpu2/cpufreq/walt/rtg_boost_freq",
             "Values": [
                 "787200",
-                "556800"
+                "633600"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -397,6 +398,7 @@
                 "ADPF_SF",
                 "ADPF_DEFAULT"
             ],
+            "DefaultIndex": 0,
             "Type": "Event"
         }
     ],
@@ -440,7 +442,7 @@
         {
             "PowerHint": "INTERACTION",
             "Node": "procSysWaltSchedBusyHystNs",
-            "Value": "39",
+            "Value": "39000000",
             "Duration": 0
         },
         {
@@ -662,7 +664,7 @@
         {
             "PowerHint": "CAMERA_STREAMING_LOW",
             "Node": "sysDevicesSystemCpuCpu2CpufreqWaltRtgBoostFreq",
-            "Value": "556800",
+            "Value": "633600",
             "Duration": 0
         },
         {
@@ -710,7 +712,7 @@
         {
             "PowerHint": "CAMERA_STREAMING_MID",
             "Node": "sysKernelMsmPerformanceParametersCpuMaxFreq",
-            "Value": "2:1056000 3:1056000 4:1056000",
+            "Value": "2:2016000 3:2016000 4:2016000",
             "Duration": 0
         },
         {
@@ -818,7 +820,7 @@
         {
             "PowerHint": "CAMERA_STREAMING_HIGH",
             "Node": "sysKernelMsmPerformanceParametersCpuMaxFreq",
-            "Value": "2:1056000 3:1056000 4:1056000",
+            "Value": "2:3014400 3:3014400 4:3014400",
             "Duration": 0
         },
         {
@@ -907,12 +909,6 @@
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
-            "Node": "sysKernelMsmPerformanceParametersCpuMaxFreq",
-            "Value": "0:1632000 1:1632000 2:1286400 3:1286400 4:1286400 5:2208000 6:2208000 7:1670400",
-            "Duration": 1000
-        },
-        {
-            "PowerHint": "CAMERA_LAUNCH",
             "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
             "Value": "0:1632000 1:1632000 2:1286400 3:1286400 4:1286400 5:2208000 6:2208000 7:1670400",
             "Duration": 1000
@@ -944,10 +940,10 @@
             "StaleTimeFactor": 10.0,
             "GpuBoost": false,
             "HeuristicBoost_On": true,
-            "HBoostModerateJankThreshold": 4,
+            "HBoostModerateJankThreshold": 2,
             "HBoostOffMaxAvgDurRatio": 4.0,
             "HBoostSevereJankPidPu": 0.5,
-            "HBoostSevereJankThreshold": 2,
+            "HBoostSevereJankThreshold": 4,
             "HBoostUclampMinCeilingRange": [512, 860],
             "HBoostUclampMinFloorRange": [128, 384],
             "JankCheckTimeFactor": 1.2,
@@ -982,10 +978,10 @@
             "StaleTimeFactor": 10.0,
             "GpuBoost": false,
             "HeuristicBoost_On": true,
-            "HBoostModerateJankThreshold": 3,
+            "HBoostModerateJankThreshold": 2,
             "HBoostOffMaxAvgDurRatio": 4.0,
             "HBoostSevereJankPidPu": 0.5,
-            "HBoostSevereJankThreshold": 2,
+            "HBoostSevereJankThreshold": 4,
             "HBoostUclampMinCeilingRange": [512, 860],
             "HBoostUclampMinFloorRange": [160, 420],
             "JankCheckTimeFactor": 1.15,

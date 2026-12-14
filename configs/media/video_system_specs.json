@@ -27,8 +27,8 @@
             // override chroma qp offset value for 8 and 10 bits:
             // default: 0
             // allowed override value: -12
-            "enc_chroma_qp_offset_10_bit": 0,
-            "enc_chroma_qp_offset_8_bit": 0,
+            "enc_chroma_qp_offset_10_bit": -2,
+            "enc_chroma_qp_offset_8_bit": -2,
             // video certified version capability used for MediaCodec - MLVEC
             "vt_certified_version": 0,
             //encoder bitrate savings control (CAC) - content adaptive coding feature
@@ -37,7 +37,7 @@
             //  0x1: 8 bit: enable.  10 bit: disable
             //  0x2: 8 bit: disable. 10 bit: enable
             //  0x3: 8 bit: enable.  10 bit: enable
-            "enc_bitrate_savings": 3,
+            "enc_bitrate_savings": 0,
             // max input work count, max output work done in one dump file
             // if frame count in dump file is larger than max work count,
             // will dump in a new file
