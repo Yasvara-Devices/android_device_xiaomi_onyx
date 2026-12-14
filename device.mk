@@ -539,7 +539,8 @@ PRODUCT_PACKAGES += \
     telephony-ext
 
 PRODUCT_PACKAGES += \
-    qcrilNrDb_vendor
+    qcrilNrDb_vendor \
+    libqcrilNrQtiMutex_yasvara
 
 PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
