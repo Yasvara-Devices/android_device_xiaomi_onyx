@@ -1,1 +1,3 @@
 get_prop(vendor_hal_gnss_qti, vendor_sensors_prop)
+allow vendor_hal_gnss_qti fwk_sensor_service:service_manager find;
+allow vendor_hal_gnss_qti cgroup_v2:file r_file_perms;

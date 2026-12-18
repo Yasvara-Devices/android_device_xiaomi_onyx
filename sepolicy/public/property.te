@@ -4,3 +4,8 @@
 # would be denied. Dedicated type so the app can write and audioserver reads
 # it in the AudioFlinger mixer (native Volume Leveler in Threads.cpp).
 system_public_prop(dolby_audio_prop)
+
+# Yasvara lazy HAL sleep & opt-in StrongBox controls: system_server (SET) -> vendor HAL / init / keystore2 (GET/trigger).
+system_public_prop(yasvara_camera_sleep_prop)
+system_public_prop(yasvara_nfc_sleep_prop)
+system_public_prop(yasvara_strongbox_prop)

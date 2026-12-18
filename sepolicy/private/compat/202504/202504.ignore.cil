@@ -8,4 +8,7 @@
     dolby_audio_prop
     sysfs_wake_gesture
     vendor_hal_displayfeature_xiaomi_default
-    vendor_hal_displayfeature_xiaomi_service))
+    vendor_hal_displayfeature_xiaomi_service
+    yasvara_camera_sleep_prop
+    yasvara_nfc_sleep_prop
+    yasvara_strongbox_prop))

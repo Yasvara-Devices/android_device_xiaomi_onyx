@@ -106,43 +106,24 @@ PRODUCT_PACKAGES += \
     libmediautils_vendor.vendor \
     libmemunreachable.vendor
 
-# C2 HIDL compatibility libs (needed by vendor.dolby.media.c2-default-service-dax)
+# Yasvara HW-DSP (replaces proprietary Dolby DAP/DMS userspace control plane)
+# and Yasvara AIDL Codec2 services (replaces legacy HIDL Dolby C2 & QTI C2 audio).
 PRODUCT_PACKAGES += \
-    android.hardware.media.c2@1.0.vendor \
-    android.hardware.media.c2@1.1.vendor \
-    android.hardware.media.c2@1.2.vendor \
-    libcodec2_hidl@1.0.vendor \
-    libcodec2_hidl@1.1.vendor \
-    libcodec2_hidl@1.2.vendor \
-    libcodec2_soft_common.vendor
-
-# Yasvara HW-DSP (replaces proprietary Dolby DAP/DMS userspace control plane).
-# Prebuilt Dolby Codec2 (DDP/AC-4) and Dolby Vision remain intact.
-PRODUCT_PACKAGES += \
+    libagmmixer \
+    libaudioeffecthal.qti \
     libhwdapaidl_yasvara \
-    libdmshal
+    libdeccfg_yasvara \
+    libdapparamstorage_yasvara \
+    libcodec2_store_dolby_yasvara \
+    libdmshal \
+    vendor.qti.media.c2audio-service_yasvara \
+    vendor.dolby.media.c2-service_yasvara \
+    yasvara-diagd \
+    vendor.qti.hardware.alarm-service_yasvara \
+    adsprpcd_yasvara \
+    cdsprpcd_yasvara \
+    sscrpcd_yasvara
 
-DOLBY_VENDOR := vendor/xiaomi/onyx/proprietary
-PRODUCT_COPY_FILES += \
-    $(DOLBY_VENDOR)/vendor/bin/hw/vendor.dolby.media.c2-default-service-dax:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.dolby.media.c2-default-service-dax \
-    $(DOLBY_VENDOR)/vendor/lib64/libcodec2_store_dolby.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_store_dolby.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdolbydecoderprocessor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdolbydecoderprocessor.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdolbyeglcore.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdolbyeglcore.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdolbyottcameracontrol.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdolbyottcameracontrol.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libqcodec2_dolbydecoderfilter.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqcodec2_dolbydecoderfilter.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdolbyclstc.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdolbyclstc.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdeccfg.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdeccfg.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libcodec2_soft_ac4dec.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_soft_ac4dec.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libcodec2_soft_ddpdec.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_soft_ddpdec.so \
-    $(DOLBY_VENDOR)/vendor/lib64/libdapparamstorage.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdapparamstorage.so \
-    $(DOLBY_VENDOR)/vendor/lib64/soundfx/libmiwndnsprocessingaidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libmiwndnsprocessingaidl.so \
-    $(DOLBY_VENDOR)/vendor/etc/init/vendor.dolby.media.c2-default-service-dax.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2-default-service-dax.rc \
-    $(DOLBY_VENDOR)/vendor/etc/media_codecs_dolby_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_audio.xml \
-    $(DOLBY_VENDOR)/odm/etc/surfaceflinger/dolby_vision.cfg:$(TARGET_COPY_OUT_ODM)/etc/surfaceflinger/dolby_vision.cfg \
-    $(DOLBY_VENDOR)/odm/vendor/etc/dolby_vision.cfg:$(TARGET_COPY_OUT_ODM)/vendor/etc/dolby_vision.cfg \
-    $(DOLBY_VENDOR)/odm/bin/hw/dvs-aidl-service:$(TARGET_COPY_OUT_ODM)/bin/hw/dvs-aidl-service \
-    $(DOLBY_VENDOR)/odm/etc/init/dvs-aidl-service.rc:$(TARGET_COPY_OUT_ODM)/etc/init/dvs-aidl-service.rc \
-    $(DOLBY_VENDOR)/odm/vendor/persist/display/dolby_vision.cfg:$(TARGET_COPY_OUT_ODM)/vendor/persist/display/dolby_vision.cfg
 
 # Dolby Vision - VINTF manifest is installed as a fragment (/odm/etc/vintf/manifest/dvs-aidl-service.xml) via vendor blobs
 
@@ -358,11 +339,6 @@ PRODUCT_COPY_FILES += \
 
 # Keymint
 PRODUCT_PACKAGES += \
-    android.hardware.authsecret-service.nxp \
-    android.hardware.security.keymint3-service.strongbox.nxp \
-    android.hardware.weaver-service.nxp
-
-PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore_V3.xml
 
 PRODUCT_COPY_FILES += \
@@ -448,13 +424,8 @@ PRODUCT_COPY_FILES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
+    android.hardware.power-service.yasvara \
     libqti-perfd-client
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
-
-$(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(LOCAL_PATH):libpowermode-ext-onyx)
 
 # Properties
 PRODUCT_COPY_FILES += \
@@ -481,7 +452,11 @@ PRODUCT_PACKAGES += \
 # Touch (Yasvara Spec 0)
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hw.touchfeature-service_yasvara \
-    sensors.touch.detect_yasvara
+    sensors.touch.detect_yasvara \
+    libtouchreport_sensor_yasvara \
+    libtouchreport_oss \
+    libtouchreport_hal_oss \
+    libthp_oss_alg
 
 # Ultrasound proximity (Yasvara Spec 0)
 PRODUCT_PACKAGES += \
@@ -492,6 +467,7 @@ PRODUCT_PACKAGES += \
     displayfeature_yasvara \
     libdisplayfeature_yasvara \
     libdisplayfeatureservice_yasvara \
+    libyasvara_df_engine \
     vendor.xiaomi.hardware.displayfeature_aidl-service_yasvara
 
 PRODUCT_COPY_FILES += \
@@ -512,13 +488,16 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
     hardware/google/pixel \
-    hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
     hardware/xiaomi \
     vendor/yasvara/sdm-ext \
     vendor/yasvara/sde-drm \
     vendor/yasvara/display-libs \
-    vendor/yasvara/sdm-stack
+    vendor/yasvara/sdm-stack \
+    vendor/yasvara/camera-provider \
+    vendor/yasvara/alarm-hal \
+    vendor/yasvara/ims-oss-stack \
+    vendor/yasvara/cnss-stack
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -538,9 +517,28 @@ PRODUCT_PACKAGES += \
     qti_telephony_utils_prd.xml \
     telephony-ext
 
+# Yasvara OSS Vendor Stack (Wave A + Wave B)
 PRODUCT_PACKAGES += \
-    qcrilNrDb_vendor \
-    libqcrilNrQtiMutex_yasvara
+    xtra-daemon_yasvara \
+    nv_mac_yasvara \
+    qtiwakelock_yasvara \
+    qms_yasvara \
+    imsdaemon_yasvara \
+    YasvaraImsService \
+    libQtiSocket_yasvara \
+    qrtr-ns_yasvara \
+    qrtr-cfg_yasvara \
+    qrtr-lookup_yasvara \
+    tftp_server_yasvara \
+    pd-mapper_yasvara \
+    rmt_storage_yasvara \
+    irsc_util_yasvara \
+    time_daemon_yasvara \
+    libmdmdetect_yasvara \
+    libperipheral_client_yasvara \
+    cnss-daemon_yasvara \
+    libqmi_cci_yasvara \
+    yasvara_rild
 
 PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
@@ -597,11 +595,11 @@ PRODUCT_COPY_FILES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service \
+    vendor.yasvara.vibrator-service \
     hentak_npu
 
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
+    vendor/yasvara/vibrator-stack/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
 # WiFi
 PRODUCT_PACKAGES += \
@@ -652,13 +650,6 @@ PRODUCT_PACKAGES += \
     firmware_o10u_aw8697_haptic.bin_symlink \
     firmware_o10u_aw8697_rtp_1.bin_symlink
 
-
-# WFD: libwfdservice NEEDs audio.common.types-V4-cpp, but on A17 libaudioclient
-# links V5, so Soong rejects it as a dependency of the blob (aidl multi-version
-# check). The blob's shared_libs drop it; install the V4 library here instead.
-PRODUCT_PACKAGES += \
-    android.media.audio.common.types-V4-cpp
-
 # Layang floating windows: freeform window management for WM core.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml
@@ -690,3 +681,9 @@ PRODUCT_PACKAGES += \
     libsdmcore_yasvara \
     libsdmclient_yasvara \
     composer_yasvara
+
+# Camera (OSS Lazy AIDL Camera Provider) & vendor HIDL/AIDL runtime deps
+PRODUCT_PACKAGES += \
+    vendor.qti.camera.provider-service_64_yasvara \
+    android.hidl.allocator@1.0.vendor \
+    qti-audio-types-aidl-V1-ndk.vendor

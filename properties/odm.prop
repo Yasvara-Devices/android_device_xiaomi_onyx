@@ -127,15 +127,12 @@ vendor.display.disable_3d_adaptive_tm=1
 vendor.display.disable_cwb_idle_fallback=1
 vendor.display.disable_idle_scaling_layers=1
 vendor.display.disable_llcc_during_aod=1
-vendor.display.disable_sdr_dimming=0
-vendor.display.disable_stc_dimming=1
 vendor.display.enable_antiaging=0
 # Do not set to 0 to quiet logs: this notifier is what drives the ALS update rate.
 # At 0 the light sensor delivers roughly one event per minute and auto-brightness
 # looks frozen.
 vendor.display.enable_cwb_notify_sensor=1
 vendor.display.enable_demura=0
-vendor.display.enable_hdr10_gpu_target=1
 vendor.display.force_tonemapping=0
 vendor.display.idle_time=0
 vendor.display.support_function_timer=1

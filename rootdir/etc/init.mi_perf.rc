@@ -6,15 +6,6 @@
 on init
     copy_per_line /dev/cpuctl/tasks /dev/cpuctl/system/tasks
 
-on post-fs
-    # 12GB RAM device — generous heap to minimize GC pauses
-    setprop dalvik.vm.heapstartsize 24m
-    setprop dalvik.vm.heapgrowthlimit 512m
-    setprop dalvik.vm.heapsize 768m
-    setprop dalvik.vm.heaptargetutilization 0.46
-    setprop dalvik.vm.heapminfree 8m
-    setprop dalvik.vm.heapmaxfree 48m
-
 on boot
     chown system system /dev/cpuset/cgroup.procs
     chown system system /dev/cpuset/foreground/cgroup.procs
@@ -27,11 +18,6 @@ on boot
     chmod 0666 /dev/cpuset/system-background/cgroup.procs
     chmod 0666 /dev/cpuset/top-app/cgroup.procs
     chmod 0666 /dev/cpuset/cgroup.procs
-
-    chown system system /dev/stune/background/cgroup.procs
-    chown system system /dev/stune/top-app/cgroup.procs
-    chmod 0666 /dev/stune/background/cgroup.procs
-    chmod 0666 /dev/stune/top-app/cgroup.procs
 
 # Migrate tasks again in case kernel threads are created during boot
 on property:sys.boot_completed=1
@@ -47,22 +33,25 @@ on property:sys.boot_completed=1
     # We only have system and background groups holding tasks and the groups below are empty
     write /dev/cpuctl/camera-daemon/cpu.shares 20480
     write /dev/cpuctl/foreground/cpu.shares 20480
+    write /dev/cpuctl/foreground_window/cpu.shares 20480
     write /dev/cpuctl/nnapi-hal/cpu.shares 20480
     write /dev/cpuctl/rt/cpu.shares 20480
     write /dev/cpuctl/top-app/cpu.shares 20480
 
-    # Uclamp tunings
-    write /proc/sys/kernel/sched_util_clamp_min_rt_default 500
-
     #top-app — max priority, fast CPU ramp-up
     write /dev/cpuctl/top-app/cpu.uclamp.max max
-    write /dev/cpuctl/top-app/cpu.uclamp.min 20
+    write /dev/cpuctl/top-app/cpu.uclamp.min 5
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
 
-    #foreground — high priority, latency sensitive for smooth UI & SurfaceFlinger (SPEC-0059)
+    #foreground — high priority, latency sensitive for smooth UI & SurfaceFlinger
     write /dev/cpuctl/foreground/cpu.uclamp.max max
-    write /dev/cpuctl/foreground/cpu.uclamp.min 20
+    write /dev/cpuctl/foreground/cpu.uclamp.min 0
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+
+    #foreground_window — match foreground priority and latency sensitivity
+    write /dev/cpuctl/foreground_window/cpu.uclamp.max max
+    write /dev/cpuctl/foreground_window/cpu.uclamp.min 0
+    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
 
     #background — limit to prevent stealing from foreground
     write /dev/cpuctl/background/cpu.uclamp.max 50
@@ -74,14 +63,20 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
 
-    # VM tuning for 12GB RAM — reduce swap pressure, keep app caches
+    # VM & MGLRU tuning for 12GB RAM
     write /proc/sys/vm/swappiness 60
-    write /proc/sys/vm/vfs_cache_pressure 50
+    write /proc/sys/vm/vfs_cache_pressure 80
     write /proc/sys/vm/dirty_ratio 30
     write /proc/sys/vm/dirty_background_ratio 10
+    write /sys/kernel/mm/lru_gen/enabled 7
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
 
-    # UFS: reduce read-ahead for random I/O (EROFS blocks are small)
+    # UFS & F2FS tuning: bypass redundant scheduler, 128 KiB read-ahead
+    write /sys/block/sda/queue/scheduler none
+    write /sys/block/sda/queue/rq_affinity 1
     write /sys/block/sda/queue/read_ahead_kb 128
+    write /dev/sys/fs/by-name/userdata/cp_interval 60
+    write /dev/sys/fs/by-name/userdata/ram_thresh 10
 
     #nnapi-hal
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max

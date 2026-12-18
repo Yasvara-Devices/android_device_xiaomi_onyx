@@ -1,8 +1,6 @@
 # Suppress non-critical default_prop read denials from vendor apps
 # These apps have fallback paths and don't need default_prop access
 # Note: parts_app is in private sepolicy, cannot be referenced from vendor
-dontaudit vendor_cacertservice_app default_prop:file read;
-dontaudit vendor_qtidataservices_app default_prop:file read;
 dontaudit vendor_timeservice_app default_prop:file read;
 
 # Camera HAL reads default_prop during init - suppress harmless denial
@@ -38,6 +36,8 @@ dontaudit shell proc_filesystems:file read;
 
 # Suppress: QSPM framework hook lookup from apps & background modem diag_logs writes
 dontaudit appdomain vendor_hal_qspmhal_service:service_manager find;
+dontaudit vendor_rmt_storage self:capability dac_override;
+dontaudit vendor_rfs_access self:capability { dac_override dac_read_search };
 userdebug_or_eng(`
   dontaudit vendor_diag-router vendor_data_file:dir write;
 ')

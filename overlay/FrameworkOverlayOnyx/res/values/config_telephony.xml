@@ -34,16 +34,16 @@
     -->
     <bool name="config_enable_iwlan_handover_policy">false</bool>
 
-    <!-- IWLAN data service package name to bind to by default. If none is specified in an overlay,
-         an empty string is passed in -->
-    <string name="config_wlan_data_service_package" translatable="false">vendor.qti.iwlan</string>
+    <!-- IWLAN data service package name to bind to by default. Cleared because
+         yasvara-rild does not host proprietary vendor.qti.hardware.data.iwlandata.IIWlan;
+         binding vendor.qti.iwlan deadlocks ServiceStateTracker.pollState(). -->
+    <string name="config_wlan_data_service_package" translatable="false"></string>
 
-    <!-- IWLAN network service package name to bind to by default. If none is specified in an
-         overlay, an empty string is passed in -->
-    <string name="config_wlan_network_service_package" translatable="false">vendor.qti.iwlan</string>
+    <!-- IWLAN network service package name to bind to by default. -->
+    <string name="config_wlan_network_service_package" translatable="false"></string>
 
     <!-- Telephony qualified networks service package name to bind to by default. -->
-    <string name="config_qualified_networks_service_package" translatable="false">vendor.qti.iwlan</string>
+    <string name="config_qualified_networks_service_package" translatable="false"></string>
 
     <!-- Whether enhanced IWLAN handover check is enabled. If enabled, telephony frameworks
          will not perform handover if the target transport is out of service, or VoPS not

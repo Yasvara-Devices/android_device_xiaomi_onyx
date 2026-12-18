@@ -23,5 +23,8 @@ allow system_server sysfs_power_save:file rw_file_perms;
 allow system_server vendor_sysfs_displayfeature:dir r_dir_perms;
 allow system_server vendor_sysfs_displayfeature:file rw_file_perms;
 
+# SoC devicetree metadata read during boot
+r_dir_file(system_server, vendor_sysfs_devicetree_soc)
+
 # Suppress: InputReader scans /vendor/usr directory (keylayout/idc/keychars have own labels)
 dontaudit system_server vendor_file:dir read;

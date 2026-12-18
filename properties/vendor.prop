@@ -139,6 +139,7 @@ ro.vendor.audio.misound.bluetooth.enable=true
 ro.vendor.audio.seaaudio.model=true
 ro.vendor.audio.onlinesi.mute.support=1
 ro.vendor.audio.diag.log=false
+persist.vendor.audio.debugLevel=0
 persist.vendor.audio.pal.log.level=0
 persist.vendor.audio.agm.log.level=0
 vendor.audio.timecheck_timeoutMs=6000
@@ -205,7 +206,7 @@ vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 ro.vendor.displayfeature.dump=false
 
 # DPM
-persist.vendor.dpm.vndr.feature=1
+persist.vendor.dpm.vndr.feature=0
 persist.vendor.dpm.vndr.idletimer.mode=default
 
 # DRM
@@ -240,18 +241,17 @@ debug.graphics.game_default_frame_rate.disabled=1
 debug.mdpcomp.logs=0
 debug.sf.auto_latch_unsignaled=1
 debug.sf.disable_client_composition_cache=0
-# 120Hz base durations (vsync = 8.33ms; all states in 2 VSYNCs < 16.67ms, zero 1V<->2V phase jump)
-debug.sf.early.app.duration=8000000
-debug.sf.early.sf.duration=6500000
-debug.sf.earlyGl.app.duration=8000000
-debug.sf.earlyGl.sf.duration=6500000
-debug.sf.enable_advanced_sf_phase_offset=1
+# 120Hz base durations (vsync = 8.33ms; all states in 2 VSYNCs = 15.5ms < 16.67ms, aligned with 90Hz)
+debug.sf.early.app.duration=10000000
+debug.sf.early.sf.duration=5500000
+debug.sf.earlyGl.app.duration=9500000
+debug.sf.earlyGl.sf.duration=6000000
 debug.sf.enable_egl_image_tracker=0
 debug.sf.enable_gl_backpressure=1
 debug.sf.enable_hwc_vds=0
 debug.sf.enable_transaction_tracing=false
 debug.sf.frame_rate_multiple_threshold=120
-debug.sf.late.app.duration=8000000
+debug.sf.late.app.duration=10500000
 debug.sf.late.sf.duration=5000000
 # 90Hz overrides (vsync = 11.11ms; all states in 2 VSYNCs < 22.22ms, blur-safe)
 debug.sf.late.app.duration.90=8500000
@@ -296,7 +296,7 @@ ro.surface_flinger.use_content_detection_for_refresh_rate=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
 vendor.display.comp_mask=0
 vendor.display.disable_excl_rect_partial_fb=1
-vendor.display.disable_hw_recovery=1
+vendor.display.disable_hw_recovery=0
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.disable_offline_rotator=1
 vendor.display.disable_scaler=0
@@ -331,16 +331,9 @@ ro.hwui.use_vulkan=true
 debug.hwui.renderer=skiavk
 debug.renderengine.backend=skiavkthreaded
 
-# Disable extra render-ahead buffering (SPEC-0059 Stage 0): cuts +16.6ms latency & DMA-BUF churn
-ro.hwui.render_ahead=0
-
-# SurfaceFlinger layer caching (CachedSet/"Planner" flattener) MUST stay off on onyx:
-# flattened cached buffers corrupt on the QTI SDM overlay path -> shadow flicker in
-# static UI bands (YouTube Shorts scrims, status bar/taskbar areas) from cold boot.
-# Verified on-device 2026-07-16: warm SF restart with =true reproduces, =0 clean.
-# NOTE: the persist.sys.sf_layer_caching trigger in init.target.rc fires AFTER
-# SurfaceFlinger starts on cold boot, so it cannot be used to disable this.
-debug.sf.enable_layer_caching=0
+# SurfaceFlinger layer caching (CachedSet/"Planner" flattener) enabled so static
+# layers and Kawase blur flatten cleanly instead of forcing full-screen GPU re-composition.
+debug.sf.enable_layer_caching=1
 
 # Incremental FS
 ro.incremental.enable=yes
@@ -377,6 +370,10 @@ debug.stagefright.ccodec=4
 debug.stagefright.omx_default_rank=0
 ro.mediaserver.64b.enable=true
 vendor.media.omx=0
+vendor.mm.target.enable.qcom_parser=0
+vendor.mm.enable.qcom_parser=0
+vendor.media.target_variant=_tuna_v0
+vendor.netflix.bsp_rev=SM8735-40387-1
 
 # Media (steps)
 ro.config.alarm_vol_steps=15
@@ -419,9 +416,14 @@ log.tag.turbosched_hwc=S
 
 # QCOM
 ro.soc.manufacturer=QTI
+ro.soc.model=SM8735
+ro.vendor.qti.soc_id=655
+ro.vendor.qti.soc_name=tuna
+ro.vendor.qti.soc_model=SM8735
+ro.boot.product.vendor.sku=tuna
 
 # QSPM
-ro.vendor.qspm.enable=true
+ro.vendor.qspm.enable=false
 
 # QSYSD
 persist.vendor.qcomsysd.enabled=1
@@ -514,15 +516,10 @@ vendor.usb.use_gadget_hal=1
 # WiFi
 wifi.aware.interface=wifi-aware0
 
-# Input: disable framework touch resampling — the panel already delivers
-# real 500Hz samples; resampling only adds latency and synthetic points.
-ro.input.resampling=0
-
 # Hidden God-Tier Vulkan & SF Settings (From AOSP 16)
 # (cached_set_render_scheduling removed: only meaningful with layer caching,
 #  which is disabled above due to HWC overlay-path corruption on onyx)
 debug.graphics.angle.developeroption.enable=true
-renderthread.skia.reduceopstasksplitting=true
 
 # Treat these packages as privileged camera clients (larger JPEG buffers, relaxed
 # sensor-pixel-mode checks). Real 50MP lives on camera id 5 and needs no help here.
@@ -538,7 +535,6 @@ persist.vendor.camera.expose.aux=0
 # Vendor log chattiness suppression
 persist.log.tag.vendor.qti.camera.provider-service_64=S
 persist.log.tag.RequestManager=S
-persist.log.tag.qcrilNrd=S
 persist.log.tag.vendor.qti.bluetooth@1.0-ibs_handler=S
 persist.log.tag.sensors=WARN
 persist.log.tag.libsensor-qshcalapi=WARN
@@ -551,7 +547,7 @@ persist.log.tag.AidlBufferPool=WARN
 persist.log.tag.CCodecConfig=WARN
 persist.log.tag.CCodec=WARN
 persist.log.tag.CCodecBuffers=WARN
-persist.log.tag.vendor.qti.vibratorOL=WARN
+persist.log.tag.vendor.yasvara.vibrator=WARN
 persist.log.tag.vendor.qti.hardware.display.composer-service=WARN
 persist.log.tag.midlhook=WARN
 persist.log.tag.EcoEngine=WARN

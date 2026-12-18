@@ -1,7 +1,12 @@
 ro.miui.customized.region	u:object_r:build_prop:s0
-ro_miui_region	u:object_r:build_prop:s0
+ro.miui.region	u:object_r:build_prop:s0
 ro.miui.build.region	u:object_r:build_prop:s0
 
 # Dolby Volume Leveler control props (longest-prefix match beats the plat
 # persist.audio. -> audio_prop rule). Covers .volume_leveler and .boost.
 persist.audio.dolby.	u:object_r:dolby_audio_prop:s0
+
+# Yasvara lazy HAL sleep & opt-in StrongBox controls (beats persist.sys. -> system_prop).
+persist.sys.camera.provider_sleep	u:object_r:yasvara_camera_sleep_prop:s0
+persist.sys.yasvara.nfc_awake	u:object_r:yasvara_nfc_sleep_prop:s0
+persist.sys.yasvara.strongbox	u:object_r:yasvara_strongbox_prop:s0

@@ -6,6 +6,12 @@ get_prop(system_app, vendor_aware_available_prop);
 typeattribute system_app hal_touchfeature_xiaomi_client;
 allow system_app hal_touchfeature_xiaomi_service:service_manager find;
 binder_call(system_app, hal_touchfeature_xiaomi_default)
+get_prop(system_app, vendor_touchfeature_prop);
+dontaudit system_app vendor_touchfeature_prop:property_service set;
+
+# Pentas: accidental-touch filter / gamespace touch sysfs nodes
+# Paths: /sys/class/touch/touch_dev/gamespace_touch_{capabilities,profile,stats}
+allow system_app sysfs_gamespace_touch:file rw_file_perms;
 
 # Pentas: Allow reading GPU busy percentage (kgsl sysfs)
 # Required for GPU usage monitor in Game Turbo overlay

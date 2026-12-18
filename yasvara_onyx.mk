@@ -60,8 +60,6 @@ PRODUCT_PACKAGES += \
     -Aperture \
     -Glimpse \
     -Gallery2 \
-    -Wellbeing \
-    -talkback \
     Messages \
     Photos
 
@@ -78,10 +76,6 @@ PRODUCT_PACKAGES += \
 # Rekam: screen recorder. Its engine process exists only while recording.
 PRODUCT_PACKAGES += \
     Rekam
-
-# SurfaceFlinger baseline uclamp floor (SPEC-0059: let ADPF boost dynamically; avoid pegging little cores)
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.surface_flinger.uclamp.min=96
 
 # About phone (design/about-phone): this device's maintainer, and the camera sensors' real
 # megapixels per camera id (the HAL reports only the binned arrays, 13 and 5 MP).
@@ -107,7 +101,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
     dalvik.vm.dex2oat-filter=speed \
     dalvik.vm.image-dex2oat-filter=speed \
     dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6 \
-    dalvik.vm.dex2oat-threads=4 \
+    dalvik.vm.dex2oat-threads=6 \
     dalvik.vm.boot-dex2oat-threads=8 \
     dalvik.vm.restore-dex2oat-threads=8 \
     dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
@@ -118,12 +112,19 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     SystemUI \
     Settings \
     Telecom \
+    TeleService \
+    TelephonyProvider \
+    Bluetooth \
+    NetworkStack \
+    PackageInstaller \
     SettingsIntelligence \
     DocumentsUI \
     ThemePicker \
     FaceUnlock \
     Pentas \
-    Laras
+    Laras \
+    Alih \
+    Rekam
 
 # Strip unnecessary density resources — POCO F7 is xxhdpi (504 DPI)
 # Removes mdpi/hdpi/xhdpi drawables from ALL apps → saves 50-100MB system-wide
@@ -139,11 +140,11 @@ PRODUCT_VENDOR_PROPERTIES += \
     dalvik.vm.heapstartsize=24m \
     dalvik.vm.heapgrowthlimit=512m \
     dalvik.vm.heapsize=768m \
-    dalvik.vm.heaptargetutilization=0.46 \
+    dalvik.vm.heaptargetutilization=0.65 \
     dalvik.vm.heapminfree=8m \
-    dalvik.vm.heapmaxfree=48m \
+    dalvik.vm.heapmaxfree=32m \
     dalvik.vm.dex2oat-Xms=64m \
-    dalvik.vm.dex2oat-Xmx=512m
+    dalvik.vm.dex2oat-Xmx=768m
 
 # EXTREME: Strip ALL debug info from dexpreopt output
 # Removes .debug_* sections from .odex files → -30-80MB system-wide
@@ -163,7 +164,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
 
 # ART GC tuning for 12GB RAM — allow bigger heap before GC triggers
 PRODUCT_PROPERTY_OVERRIDES += \
-    dalvik.vm.foreground-heap-growth-multiplier=2.5
+    dalvik.vm.foreground-heap-growth-multiplier=1.5
 
 # madvise: Prefetch art files up to 200MB into page cache
 # vdex/odex already set to 100MB by AOSP runtime_libart.mk
@@ -181,10 +182,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
     logd.logpersistd.enable=false \
     persist.logd.logpersistd=clear
 
-# WiFi PNO scan interval — reduce idle radio wakeups (default ~20s)
-PRODUCT_PROPERTY_OVERRIDES += \
-    wifi.supplicant_scan_interval=180
-
 # ART lock profiling disabled — removes overhead in userdebug builds
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.lockprof.threshold=0
+
+# Boot optimization: skip unused zygote_next pre-fork (-44 MiB RAM, removes -20 prio boot contention)
+# and ship uncompressed APEXes (zero runtime decompression to /data/apex/decompressed, -321 MiB /data)
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.zygote.zygote_next.start_on_boot=false
+PRODUCT_COMPRESSED_APEX := false

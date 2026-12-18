@@ -1,6 +1,3 @@
-# CNE
-persist.vendor.cne.feature=1
-
 # Device
 ro.product.marketname=POCO F7
 
@@ -10,6 +7,8 @@ persist.backup.ntpServer=0.pool.ntp.org
 # HWUI
 debug.hwui.skia_tracing_enabled=false
 debug.hwui.skia_use_perfetto_track_events=false
+ro.hwui.render_ahead=0
+renderthread.skia.reduceopstasksplitting=true
 
 # The top app's UI thread and RenderThread run SCHED_FIFO, so background work
 # (codec threads at nice -16, task snapshots) cannot preempt a frame.
@@ -20,12 +19,14 @@ media.stagefright.thumbnail.prefer_hw_codecs=true
 ro.mediaserver.64b.enable=true
 ro.media.recorder-max-base-layer-fps=60
 ro.media.xml_variant.profiles=_tuna_v0
+ro.media.xml_variant.codecs=_tuna_v0
+ro.media.xml_variant.codecs_performance=_tuna_v0
+ro.netflix.bsp_rev=SM8735-40387-1
 
 # QTI
 ro.vendor.qti.va_aosp.support=1
 
 # Radio
-persist.vendor.data.mode=concurrent
 ril.subscription.types=NV,RUIM
 telephony.lteOnCdmaDevice=1
 
@@ -34,17 +35,14 @@ persist.radio.is_vonr_enabled_0=true
 persist.radio.is_vonr_enabled_1=true
 persist.vendor.vonr_setting_support=1
 
-# Radio IMS (VoLTE / ViLTE / VoWiFi) global platform availability unlock
+# Radio IMS (VoLTE) — let CarrierConfig drive availability cleanly
 persist.dbg.ims_volte_enable=1
-persist.dbg.volte_avail_ovr=1
-persist.dbg.vt_avail_ovr=1
-persist.dbg.wfc_avail_ovr=1
 
 # Bypass carrier tethering/hotspot entitlement provisioning checks
 net.tethering.noprovisioning=true
 
-# WFD
-persist.debug.wfd.enable=1
+# WiFi — reduce idle radio wakeups (default ~20s)
+wifi.supplicant_scan_interval=180
 
 # Face Unlock
 ro.face.sense_service.camera_id=1
@@ -88,6 +86,9 @@ persist.log.tag.BiometricService=WARN
 persist.log.tag.AuthService=WARN
 persist.log.tag.VendorTagDescriptor=WARN
 persist.log.tag.SensorPowerStatsLayout=WARN
+
+# Camera
+ro.camera.enableLazyHal=true
 
 # Display
 ro.yasvara.display.perceptual_ramp=true

@@ -11,6 +11,9 @@ set_prop(vendor_init, vendor_ssr_prop)
 set_prop(vendor_init, vendor_thermal_normal_prop)
 set_prop(vendor_init, vendor_touchfeature_prop)
 set_prop(vendor_init, vendor_touch_hostprocess_prop)
+set_prop(vendor_init, vendor_soc_id_prop)
+set_prop(vendor_init, vendor_soc_name_prop)
+set_prop(vendor_init, vendor_soc_model_prop)
 
 # Pentas: allow vendor_init to forward persist.sys.game.enhance.*
 # → vendor.display.game.* via init.rc property triggers
@@ -42,3 +45,10 @@ dontaudit vendor_init cache_file:dir getattr;
 # Suppress: vendor_init attempts to set system-owned wifi prop or shell entrypoint
 dontaudit vendor_init wifi_prop:property_service set;
 dontaudit vendor_init vendor_shell_exec:file entrypoint;
+
+# Allow vendor_init to trigger CVP boot via /sys/devices/virtual/cvp/cvp/boot
+allow vendor_init vendor_sysfs_boot_cvp:file w_file_perms;
+
+# Yasvara opt-in StrongBox & lazy NFC HAL control properties
+get_prop(vendor_init, yasvara_strongbox_prop)
+get_prop(vendor_init, yasvara_nfc_sleep_prop)

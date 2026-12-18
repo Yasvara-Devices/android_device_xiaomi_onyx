@@ -7,3 +7,10 @@ allow system_server vendor_hal_displayfeature_xiaomi_service:service_manager fin
 binder_call(system_server, vendor_hal_displayfeature_xiaomi_default)
 
 allow system_server sysfs_wake_gesture:file rw_file_perms;
+
+# Yasvara lazy camera, NFC HAL sleep & opt-in StrongBox control properties
+set_prop(system_server, yasvara_camera_sleep_prop)
+set_prop(system_server, yasvara_nfc_sleep_prop)
+set_prop(system_server, yasvara_strongbox_prop)
+get_prop(keystore, yasvara_strongbox_prop)
+get_prop(rkpdapp, yasvara_strongbox_prop)

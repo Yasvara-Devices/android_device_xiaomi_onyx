@@ -26,11 +26,6 @@ on early-boot
     mkdir /data/vendor/modem 0777 root root
     mkdir /data/vendor/modem/diag_logs 0777 root root
 
-    # Wait (1 second at most) for 'fs_ready' entry to be created
-    wait /sys/kernel/cnss/fs_ready 1
-    # Enable WLAN cold boot calibration
-    write /sys/kernel/cnss/fs_ready 1
-
     # Fingerprint
     chown system graphics /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
     chmod 0664 /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
@@ -40,10 +35,6 @@ on fs
 
 on boot
     setprop persist.bluetooth.a2dp_offload.disabled false
-
-    # Carrier Hotspot DPI Bypass: Lock IPv4 TTL & IPv6 Hop Limit to 64
-    exec - root root -- /system/bin/iptables -t mangle -A POSTROUTING -j TTL --ttl-set 64
-    exec - root root -- /system/bin/ip6tables -t mangle -A POSTROUTING -j HL --hl-set 64
 
     # Maximize TCP 5G SA Socket Buffers (16MB)
     write /proc/sys/net/core/rmem_max 16777216
@@ -335,21 +326,17 @@ on property:sys.boot_completed=1
     setprop vendor.powerhal.init 1
 
     # Trim always-on Qualcomm/Xiaomi telemetry, China-only TEE & idle debug daemons
-    # (~54 MB R+S, 54 threads; zero clients on AOSP/Yasvara; restartable via `start <svc>`).
+    # (zero clients on AOSP/Yasvara; restartable via `start <svc>`).
     # Keep vendor.diag-router running: stopping it causes 12 QCOM daemons to 1 Hz retry-loop.
-    stop vendor.tlpd
-    stop vendor.qcc-vendor
     stop vendor.qwesd
-    stop vendor.qsap.dcfd
     stop vendor.qsap.sensors
-    stop vendor.qti.snapdragonServices
-    stop qspmhal
     stop vendor.soter
     stop vendor.trustedui
-    stop toucheventcheck
-    stop vendor.vppservice
 
     # 5G NR / LTE CA TCP & Mobile Data Buffer Optimization
+    # Carrier Hotspot DPI Bypass: Lock IPv4 TTL & IPv6 Hop Limit to 64 (applied post-boot so netd does not flush it)
+    exec - root root -- /system/bin/iptables -t mangle -A POSTROUTING -j TTL --ttl-set 64
+    exec - root root -- /system/bin/ip6tables -t mangle -A POSTROUTING -j HL --hl-set 64
     write /proc/sys/net/ipv4/tcp_rmem "4096 2097152 16777216"
     write /proc/sys/net/ipv4/tcp_wmem "4096 1048576 16777216"
     write /proc/sys/net/core/rmem_max 16777216
@@ -383,11 +370,11 @@ on property:wifi.active.interface=wlan0
     write /sys/class/net/wlan0/queues/rx-4/rps_flow_cnt 4096
 
 service cnss-daemon /system/vendor/bin/cnss-daemon -n -l --max_file_count 3 --max_file_size 20
-
-service loc_launcher /system/vendor/bin/loc_launcher
+    override
     class late_start
-    user gps
-    group gps
+    user system
+    group system inet net_admin wifi
+    capabilities NET_ADMIN
 
 service qrtr-lookup /vendor/bin/qrtr-lookup
     class core

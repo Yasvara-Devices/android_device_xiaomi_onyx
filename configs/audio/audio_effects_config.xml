@@ -17,7 +17,6 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <library name="audio_pre_processing" path="libqcomvoiceprocessing.so"/>
         <library name="volume_listener" path="libvolumelistener.so"/>
         <!-- <library name="quasar" path="libquasar.so"/> -->
-        <library name="miwns_processing" path="libmiwndnsprocessingaidl.so"/>
         <!-- <library name="v4a_re" path="libv4a_re.so"/> -->
         <!-- Yasvara HW-DSP (native AIDL tunneled Hexagon ADSP effect) -->
         <library name="dap_hw" path="libhwdapaidl.so"/>
@@ -70,11 +69,10 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <effect name="voice_helper" library="volume_listener" uuid="0ace5c08-0590-11e5-ae9e-0025b32654a0"/>
         <effect name="notification_helper" library="volume_listener" uuid="0b776dde-0590-11e5-81ba-0025b32654a0"/>
         <!-- <effect name="quasar" library="quasar" uuid="71d0e2ee-e44d-483d-a809-09e75ee55ecd"/> -->
-        <effect name="miwns" library="miwns_processing" uuid="7e384a3b-7850-4a64-a097-884250d8a837"/>
         <!--ViPER4Android-->
         <!-- <effect name="v4a_standard" library="v4a_re" uuid="90380da3-8536-4744-a6a3-5731970e640f" typeSameAsUuid="true"/> -->
-        <!-- Yasvara HW-DSP (UUID 9d4921da) attaches on session 0 (global output mix) -->
-        <effect name="dap_hw" library="dap_hw" uuid="9d4921da-8225-4f29-aefa-39537a04bcaa"/>
+        <!-- Yasvara HW-DSP (UUID 9d4921da, type SL_IID_DAP 46d279d9) attaches on session 0 (global output mix) -->
+        <effect name="dap_hw" library="dap_hw" uuid="9d4921da-8225-4f29-aefa-39537a04bcaa" type="46d279d9-9be7-453d-9d7c-ef937f675587"/>
     </effects>
 
     <postprocess>

@@ -1,13 +1,15 @@
 type hal_touchfeature_xiaomi_default, domain;
 type hal_touchfeature_xiaomi_default_exec, exec_type, file_type, vendor_file_type;
+type hal_touchfeature_xiaomi_default_tmpfs, file_type;
 type hal_touchfeature_xiaomi_service, hal_service_type, protected_service, service_manager_type;
+
+tmpfs_domain(hal_touchfeature_xiaomi_default)
 
 binder_call(hal_touchfeature_xiaomi_default, system_server)
 binder_use(hal_touchfeature_xiaomi_server)
 hal_server_domain(hal_touchfeature_xiaomi_default, hal_touchfeature_xiaomi)
 init_daemon_domain(hal_touchfeature_xiaomi_default)
 unix_socket_connect(hal_touchfeature_xiaomi_default, property, touchreport)
-unix_socket_connect(hal_touchfeature_xiaomi_default, property, tpevent)
 vndbinder_use(hal_touchfeature_xiaomi)
 
 set_prop(hal_touchfeature_xiaomi_default, vendor_touch_hostprocess_prop)
@@ -31,6 +33,7 @@ allow hal_touchfeature_xiaomi_default self:qipcrtr_socket { create getattr read 
 allow hal_touchfeature_xiaomi_default servicemanager:binder { call transfer };
 allow hal_touchfeature_xiaomi_default surfaceflinger:binder { call transfer };
 allow hal_touchfeature_xiaomi_default sysfs:file { getattr open read write };
+allow hal_touchfeature_xiaomi_default sysfs_gamespace_touch:file rw_file_perms;
 allow hal_touchfeature_xiaomi_default sysfs_touch_hostprocess:file rw_file_perms;
 allow hal_touchfeature_xiaomi_default sysfs_touch_suspend:file rw_file_perms;
 allow hal_touchfeature_xiaomi_default sysfs_tp_virtual_prox:file rw_file_perms;

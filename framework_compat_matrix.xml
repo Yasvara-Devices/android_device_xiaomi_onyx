@@ -35,6 +35,16 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- Yasvara Touch Stack shared-memory channel, served alongside
+         vendor.xiaomi.hw.touchfeature for low-latency touch consumers. -->
+    <hal format="aidl" optional="true">
+        <name>vendor.yasvara.touch</name>
+        <version>1</version>
+        <interface>
+            <name>ITouchShm</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <!-- MiSys (HypSys). MiuiCamera stages its watermark layout/assets through
          IMiSysImpl; without this the device manifest entry has no matrix side
          and VINTF reports the build INCOMPATIBLE. -->

@@ -13,7 +13,6 @@ debugcc-tuna.ko
 videocc-tuna.ko
 bam_dma.ko
 msm_gpi.ko
-qcom_cpuss_sleep_stats.ko
 qcom_cpuss_sleep_stats_v4.ko
 pcie-pdc.ko
 qcom_pdr_msg.ko
@@ -42,7 +41,6 @@ mpam.ko
 cpu_mpam.ko
 platform_mpam.ko
 mpam_msc.ko
-mpam_msc_slc.ko
 slc_mpam.ko
 cpucp_log.ko
 sys_pm_vx.ko
@@ -96,7 +94,6 @@ nb7vpq904m.ko
 pm8941-pwrkey.ko
 qcom-hv-haptics.ko
 si_haptic.ko
-aw8697-haptic.ko
 mi_fp.ko
 i2c-msm-geni.ko
 i3c-master-msm-geni.ko
@@ -173,7 +170,6 @@ qcom_lpm.ko
 leds-qcom-flash.ko
 leds-qcom-lpg.ko
 leds-qti-flash.ko
-leds-awrgb21024.ko
 si_core_module.ko
 qcom-rng.ko
 qcom_pil_info.ko

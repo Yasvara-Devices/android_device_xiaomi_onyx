@@ -63,12 +63,9 @@ lib_fixups: lib_fixups_user_type = {
     (
         'vendor.qti.diaghal-V1-ndk',
         'vendor.qti.diaghal@1.0',
-        'vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk',
-        'vendor.qti.hardware.wifidisplaysession_aidl-V2-ndk',
         'vendor.qti.ims.uceaidlservice-V1-ndk',
         'vendor.qti.ImsRtpService-V1-ndk',
         'vendor.qti.qccsyshal_aidl-V1-ndk',
-        'vendor.qti.qccvndhal_aidl-V1-ndk',
     ): lib_fixup_vendor_suffix,
 }
 
@@ -395,12 +392,27 @@ blob_fixups: blob_fixups_user_type = {
             'android.hardware.sensors-V3-ndk.so'
     ),
 
-    # Keep Wi-Fi scans and the connected AP out of the GNSS engine, so SUPL sessions to the
-    # carrier's server carry no Wi-Fi identifiers.
+    # Keep Wi-Fi scans and the connected AP out of the GNSS engine, disable SAP and
+    # dropped auxiliary daemons (lowi-server, xtwifi-client, edgnss-daemon).
     'odm/etc/izat_device.conf': blob_fixup()
+        .regex_replace(r'(?m)^SAP=PREMIUM$', 'SAP=DISABLED')
         .regex_replace(r'(?m)^FREE_WIFI_SCAN_INJECT=BASIC$', 'FREE_WIFI_SCAN_INJECT=DISABLED')
         .regex_replace(r'(?m)^SUPL_WIFI=BASIC$', 'SUPL_WIFI=DISABLED')
-        .regex_replace(r'(?m)^WIFI_SUPPLICANT_INFO=BASIC$', 'WIFI_SUPPLICANT_INFO=DISABLED'),
+        .regex_replace(r'(?m)^WIFI_SUPPLICANT_INFO=BASIC$', 'WIFI_SUPPLICANT_INFO=DISABLED')
+        .regex_replace(
+            r'(?m)^(PROCESS_NAME=(?:lowi-server|xtwifi-client|edgnss-daemon)\nPROCESS_ARGUMENT=.*\n)PROCESS_STATE=ENABLED$',
+            r'\1PROCESS_STATE=DISABLED',
+        ),
+
+    'vendor/etc/gps.conf': blob_fixup()
+        .regex_replace(r'(?m)^BUFFER_DIAG_LOGGING\s*=\s*1$', 'BUFFER_DIAG_LOGGING = 0')
+        .regex_replace(r'(?m)^LOC_DIAGIFACE_ENABLED\s*=\s*1$', 'LOC_DIAGIFACE_ENABLED = 0'),
+
+    'vendor/etc/init/init.vendor.sensors.rc': blob_fixup()
+        .regex_replace(
+            r'(?m)^(on post-fs-data && property:ro\.build\.type=userdebug)',
+            'on post-fs-data\n    mkdir /data/vendor/sensors 0770 system system\n\n\\1',
+        ),
 
     (
         'odm/etc/camera/enhance_motiontuning.xml',
@@ -413,6 +425,8 @@ blob_fixups: blob_fixups_user_type = {
     # the THP driver on onyx. Without these the nodes stay root:root and the app
     # reports the filter as unavailable. Applied here rather than by hand because
     # the OS3.0.305.0.WOLCNXM blob drop silently reverted the previous edit.
+    # Also drop the dangling touch-kmsg-init-sh service referencing /odm/etc/tp_kmsg_init.sh
+    # (not shipped on onyx) so init doesn't log boot errors.
     'odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc': blob_fixup()
         .regex_replace(
             r'(    chmod 0664 /sys/class/touch/touch_dev/fod_press_status\n)',
@@ -423,7 +437,12 @@ blob_fixups: blob_fixups_user_type = {
             '    chmod 0644 /sys/class/touch/touch_dev/gamespace_touch_capabilities\n'
             '    chown system system /sys/class/touch/touch_dev/gamespace_touch_stats\n'
             '    chmod 0644 /sys/class/touch/touch_dev/gamespace_touch_stats\n',
-    ),
+        )
+        .regex_replace(
+            r'\nservice touch-kmsg-init-sh /system/vendor/bin/sh /odm/etc/tp_kmsg_init\.sh\n'
+            r'(?:    .*\n)*',
+            '',
+        ),
 
     # THP tuning. `ic_rate_game` is the NT38771's physical scan rate and is
     # hard-capped at 240 (writing 300/480/960 to /proc/xm_htc_report_rate all read
@@ -643,16 +662,6 @@ blob_fixups: blob_fixups_user_type = {
     'odm/lib64/anc.hal.so': blob_fixup()
         .add_needed('libion.so'),
 
-    # A17 moved AudioSystem out of libaudioclient into libaudiobase.
-    'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
-        .add_needed('libgui_shim.so')
-        .add_needed('libaudiobase.so'),
-
-    'system_ext/lib64/libwfdnative.so': blob_fixup()
-        .add_needed('libbinder_shim.so')
-        .add_needed('libinput_shim.so')
-        .remove_needed('android.hidl.base@1.0.so'),
-
     'vendor/bin/nv_mac': blob_fixup()
         # Bypass libqcrilNrFramework/QtiSharedMutex __cxa_finalize SIGSEGV on exit:
         # replace main()'s `autiasp; ret` (with w0=0) with `mov x8, #94; svc #0` (exit_group(0)).
@@ -720,16 +729,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed(
             'android.media.audio.common.types-V6-ndk.so',
             'android.media.audio.common.types-V3-ndk.so'
-    ),
-
-    'vendor/lib64/hw/libaudioeffecthal.qti.so': blob_fixup()
-        .replace_needed(
-            'android.media.audio.common.types-V6-ndk.so',
-            'android.media.audio.common.types-V3-ndk.so'
-        )
-        .replace_needed(
-            'libtinyxml2.so',
-            'libtinyxml2-v34.so'
     ),
 
     (
@@ -840,16 +839,9 @@ blob_fixups: blob_fixups_user_type = {
             'libjpegencoder_prebuilt.so'
     ),
 
-    'vendor/lib64/libwfdmmsrc_proprietary.so': blob_fixup()
-        .replace_needed(
-            'android.media.audio.common.types-V2-ndk.so',
-            'android.media.audio.common.types-V3-ndk.so'
-    ),
-
     (
         'vendor/lib64/soundfx/libbundleaidl.so',
         'vendor/lib64/soundfx/libhwdapaidl.so',
-        'vendor/lib64/soundfx/libmiwndnsprocessingaidl.so'
     ): blob_fixup()
         .replace_needed(
             'android.media.audio.common.types-V6-ndk.so',
@@ -859,9 +851,6 @@ blob_fixups: blob_fixups_user_type = {
             'libaudio_aidl_conversion_common_ndk.so',
             'libaudio_aidl_conversion_common_ndk_prebuilt.so'
     ),
-
-    'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
-        .add_needed('libhidlbase_shim.so'),
 
     # Silence repetitive vendor/Xiaomi D/I/W logcat spam (keeps all ERROR logs intact).
     # Implemented as dynamic symbol/string-driven fixups so they survive HyperOS updates.

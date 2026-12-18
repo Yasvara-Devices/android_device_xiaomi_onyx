@@ -71,9 +71,3 @@ case "$variant" in
 		fallback_setting
 		;;
 esac
-
-# set rq_affinity to 0 on ufs devices
-for sd in /sys/block/sd*/queue/rq_affinity
-do
-	echo 0 > $sd
-done

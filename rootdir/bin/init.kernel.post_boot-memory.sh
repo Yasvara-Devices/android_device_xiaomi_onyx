@@ -102,13 +102,9 @@ function configure_read_ahead_kb_values() {
 	# /sys/block/dm-0/queue/read_ahead_kb to /sys/block/dm-10/queue/read_ahead_kb
 	# /sys/block/sda/queue/read_ahead_kb to /sys/block/sdh/queue/read_ahead_kb
 
-	# Set 128 for <= 4GB &
-	# set 512 for >= 5GB targets.
-	if [ $MemTotal -le 4194304 ]; then
-		ra_kb=128
-	else
-		ra_kb=512
-	fi
+	# Keep 128 KiB read-ahead across block devices so post-boot does not
+	# clobber init.mi_perf.rc on high-RAM UFS targets.
+	ra_kb=128
 	if [ -f /sys/block/mmcblk0/bdi/read_ahead_kb ]; then
 		echo $ra_kb > /sys/block/mmcblk0/bdi/read_ahead_kb
 	fi
@@ -157,9 +153,11 @@ function configure_min_free_kbytes()
 	MemTotal=${MemTotalStr:16:8}
 	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
     # Set the min_free_kbytes to standard kernel value
-	if [ $RamSizeGB -ge 12 ]; then
-		# 12GB, 16GB
-		MinFreeKbytes=11584
+	if [ $RamSizeGB -ge 11 ]; then
+		# 12GB (MemTotal ~11.0 GiB), 16GB
+		MinFreeKbytes=24576
+		WatermarkScale=100
+		echo $WatermarkScale > /proc/sys/vm/watermark_scale_factor
 	elif [ $RamSizeGB -ge 8 ]; then
 		# 8GB
 		MinFreeKbytes=11584
@@ -191,7 +189,7 @@ function configure_memory_parameters() {
 	# Call configure_min_free_kbytes after
 	configure_min_free_kbytes
 
-	echo 100 > /proc/sys/vm/swappiness
+	echo 60 > /proc/sys/vm/swappiness
 
 	# Disable periodic kcompactd wakeups. We do not use THP, so having many
 	# huge pages is not as necessary.

@@ -36,17 +36,61 @@ on init
 
 on boot
     # Pulih: copy pre-synced adb_keys from /metadata (<5ms, zero /data fsck!)
-    # and bring up root adbd immediately.
+    # and bring up composite mtp,adb (MTP + root ADB simultaneously).
     copy /metadata/yasvara/adb_keys /adb_keys
     chmod 0644 /adb_keys
+    restorecon /adb_keys
     setprop service.adb.root 1
-    setprop sys.usb.config adb
+    setprop sys.usb.config mtp,adb
+    class_start early_hal
 
 service recovery /system/bin/pulih
     override
     socket recovery stream 422 system system
     seclabel u:r:recovery:s0
     user root
+
+service pulih_mtpd /system/bin/pulih --mtpd
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+    user root
+
+# Run in post-fs (guaranteed AFTER init.rc `on fs` has mounted /config and created /dev/usb-ffs)
+on post-fs && property:sys.usb.configfs=1
+    mkdir /config/usb_gadget/g1/functions/ffs.mtp
+    write /config/usb_gadget/g1/os_desc/use 0
+    write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1
+    write /config/usb_gadget/g1/os_desc/qw_sign "MSFT100"
+    symlink /config/usb_gadget/g1/configs/b.1 /config/usb_gadget/g1/os_desc/b.1
+    mkdir /dev/usb-ffs/mtp 0770 shell shell
+    mount functionfs mtp /dev/usb-ffs/mtp uid=2000,gid=2000
+
+on property:sys.usb.config=mtp,adb
+    start adbd
+    start pulih_mtpd
+
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    stop pulih_mtpd
+    setprop sys.usb.ffs.mtp.ready 0
+    write /config/usb_gadget/g1/os_desc/use 0
+    rm /config/usb_gadget/g1/configs/b.1/f2
+
+on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
+    stop adbd
+    stop pulih_mtpd
+    setprop sys.usb.ffs.mtp.ready 0
+    write /config/usb_gadget/g1/os_desc/use 0
+    rm /config/usb_gadget/g1/configs/b.1/f2
+
+on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.ffs.mtp.ready=1 && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/idProduct 0x4ee2
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp,adb"
+    write /config/usb_gadget/g1/os_desc/use 1
+    symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f1
+    symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
@@ -58,11 +102,19 @@ on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
 
-    # Mount /metadata early (<5ms) for adb_keys, recovery_theme.bin & boot_canary.bin
+    # Mount point for Pulih USB OTG auto-mounter (FAT32 / exFAT / NTFS3 / ext4 / f2fs)
+    mkdir /mnt/usbotg 0775 root system
+
+    # Mount pstore early so Pulih captures console-ramoops / dmesg-ramoops / pmsg-ramoops from failed OS boots
+    mkdir /sys/fs/pstore 0755 root system
+    mount pstore pstore /sys/fs/pstore
+
+    # Mount /metadata early (<5ms) rw for adb_keys, recovery_theme.bin, boot_canary.bin & pasang OTA state
     mkdir /metadata 0775 root system
-    mount f2fs /dev/block/bootdevice/by-name/metadata /metadata ro
+    mount f2fs /dev/block/bootdevice/by-name/metadata /metadata rw
     copy /metadata/yasvara/adb_keys /adb_keys
     chmod 0644 /adb_keys
+    restorecon /adb_keys
 
     # Load ADSP firmware for PMIC
     mkdir /firmware
@@ -83,6 +135,6 @@ service touch_report /vendor/bin/touch_report_debug
     group root uhid input
     capabilities SYS_NICE
     ioprio rt 4
-    setenv LD_LIBRARY_PATH /odm/lib64:/vendor/lib64:/system/lib64
+    setenv LD_LIBRARY_PATH /vendor/odm/lib64:/odm/lib64:/vendor/lib64:/system/lib64
     disabled
     seclabel u:r:recovery:s0
