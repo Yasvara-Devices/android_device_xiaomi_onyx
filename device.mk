@@ -122,7 +122,9 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.alarm-service_yasvara \
     adsprpcd_yasvara \
     cdsprpcd_yasvara \
-    sscrpcd_yasvara
+    sscrpcd_yasvara \
+    dspservice_yasvara \
+    dvs-aidl-service_yasvara
 
 
 # Dolby Vision - VINTF manifest is installed as a fragment (/odm/etc/vintf/manifest/dvs-aidl-service.xml) via vendor blobs
@@ -254,17 +256,6 @@ PRODUCT_PACKAGES += \
 # GNSS
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
-
-# MiSys / HypSys (Yasvara Spec 0)
-PRODUCT_PACKAGES += \
-    hypsys_vendor_yasvara
-
-# MiSys (HypSys) vendor HAL - stages MiuiCamera's watermark layout/assets into
-# /data/vendor/camera/watermarks for the MIVI watermark plugin to read.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/misys/hypsys_vendor.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hypsys_vendor.rc
-# Its VINTF fragment goes in BoardConfig.mk - DEVICE_MANIFEST_FILE is a board
-# variable and is not picked up from a product makefile.
 
 # Health
 PRODUCT_PACKAGES += \
@@ -494,6 +485,8 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/yasvara/sde-drm \
     vendor/yasvara/display-libs \
     vendor/yasvara/sdm-stack \
+    vendor/yasvara/display-color-stack \
+    vendor/yasvara/gralloc-stack \
     vendor/yasvara/camera-provider \
     vendor/yasvara/alarm-hal \
     vendor/yasvara/ims-oss-stack \
@@ -536,6 +529,8 @@ PRODUCT_PACKAGES += \
     time_daemon_yasvara \
     libmdmdetect_yasvara \
     libperipheral_client_yasvara \
+    pm-service_yasvara \
+    pm-proxy_yasvara \
     cnss-daemon_yasvara \
     libqmi_cci_yasvara \
     yasvara_rild
@@ -636,7 +631,6 @@ $(call inherit-product, vendor/xiaomi/onyx/onyx-vendor.mk)
 
 # Laras depth build models: onyx has the memory for ToonOut.
 $(call inherit-product, vendor/yasvara/prebuilts/depth/depth.mk)
-$(call inherit-product, vendor/yasvara/prebuilts/afme/afme.mk)
 
 # Touch IDC (Anti-Ghost Release)
 PRODUCT_COPY_FILES += \
@@ -680,10 +674,56 @@ PRODUCT_PACKAGES += \
     libsdmdal_yasvara \
     libsdmcore_yasvara \
     libsdmclient_yasvara \
-    composer_yasvara
+    composer_yasvara \
+    libqdcm-mode-parser_yasvara \
+    libqdcm-json-mode-parser_yasvara \
+    libqdcm-algo_yasvara \
+    libsdm-color_yasvara \
+    libdisp-aba_yasvara \
+    libdemura_oem_plugin_yasvara \
+    qdcmss_yasvara \
+    vendor.qti.hardware.display.color-service_yasvara \
+    libdisplayqos_yasvara \
+    libdisplayskuutils_yasvara \
+    libsdm-disp-vndapis_yasvara \
+    libsdm-brightnessaware-parser_yasvara \
+    libsdm-colormgr-algo_yasvara \
+    libsnapdragoncolor-qdcm_yasvara \
+    libsnapdragoncolor-manager_yasvara \
+    libBlAlgointf_yasvara \
+    libdfintf_yasvara \
+    libdigital-dimming_yasvara \
+    libcolortempmode_yasvara \
+    libdisplaycount_yasvara \
+    libdisplaylog_yasvara \
+    libgralloc.qti_yasvara \
+    libgrallocutils_yasvara \
+    libgralloccore_yasvara \
+    libmapperutils_yasvara \
+    mapper.qti_yasvara \
+    gralloc.default_yasvara \
+    libmemutils_yasvara \
+    libcom.xiaomi.grallocutils_yasvara \
+    libqspm-mem-utils-vendor_yasvara \
+    libcamxexternalformatutils_yasvara
 
 # Camera (OSS Lazy AIDL Camera Provider) & vendor HIDL/AIDL runtime deps
 PRODUCT_PACKAGES += \
     vendor.qti.camera.provider-service_64_yasvara \
     android.hidl.allocator@1.0.vendor \
     qti-audio-types-aidl-V1-ndk.vendor
+
+# Yasvara Rust + NEON V4L2 AVC Hardware Decoder (SM8735 msm_vidc)
+PRODUCT_PACKAGES += \
+    libcodec2_yasvara_v4l2_avc \
+    vendor.yasvara.media.c2video-service
+
+# Yasvara Rust + NEON QTEE Stack
+PRODUCT_PACKAGES += \
+    minkipcbinder_yasvara \
+    qseecom_service_yasvara \
+    gatekeeper_service_yasvara \
+    feature_enabler_client_yasvara \
+    keymint_service_yasvara \
+    qseecomd_yasvara \
+    ssgtzd_yasvara

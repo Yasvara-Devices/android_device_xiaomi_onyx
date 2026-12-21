@@ -405,6 +405,17 @@ blob_fixups: blob_fixups_user_type = {
         ),
 
     'vendor/etc/gps.conf': blob_fixup()
+        .regex_replace(r'(?m)^NTP_SERVER=.*$', 'NTP_SERVER=id.pool.ntp.org')
+        .regex_replace(
+            r'(?m)^XTRA_CA_PATH=.*$',
+            'XTRA_CA_PATH=/apex/com.android.conscrypt/cacerts',
+        )
+        .regex_replace(r'(?m)^SUPL_MODE=.*$', 'SUPL_MODE=1')
+        .regex_replace(r'(?m)^LPP_PROFILE\s*=.*$', 'LPP_PROFILE = 0x1')
+        .regex_replace(
+            r'(?m)^(NFW_CLIENT_[A-Z0-9]+\s*=).*$',
+            r'\1',
+        )
         .regex_replace(r'(?m)^BUFFER_DIAG_LOGGING\s*=\s*1$', 'BUFFER_DIAG_LOGGING = 0')
         .regex_replace(r'(?m)^LOC_DIAGIFACE_ENABLED\s*=\s*1$', 'LOC_DIAGIFACE_ENABLED = 0'),
 
@@ -505,25 +516,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^(\s*)fod_area_overlap=40$', r'\g<1>fod_area_overlap=30')
         .regex_replace(r'(?m)^(\s*)fod_peak_thd=150$', r'\g<1>fod_peak_thd=120'),
 
-    # The SR table in MISR::MISR, at the scales the SM8735 models were built for: stock keeps these
-    # for one product name, and the default table asks for models only the SM8750 has.
-    'vendor/lib64/libmialgo.so': blob_fixup()
-        .binary_regex_replace(
-            bytes.fromhex('80020000800100000300000001000000'),
-            bytes.fromhex('80020000800100000500000001000000'),
-        )
-        .binary_regex_replace(
-            bytes.fromhex('c0030000200200000200000001000000'),
-            bytes.fromhex('c0030000200200000300000001000000'),
-        )
-        .binary_regex_replace(
-            bytes.fromhex('80010000800200000300000000000000'),
-            bytes.fromhex('80010000800200000500000000000000'),
-        )
-        .binary_regex_replace(
-            bytes.fromhex('20020000c00300000200000000000000'),
-            bytes.fromhex('20020000c00300000300000000000000'),
-        ),
     'odm/lib64/camera/components/com.mi.node.tsskinbeautifier.so': blob_fixup()
         .call(
             blob_fixup_graphic_buffer_size,
@@ -885,6 +877,18 @@ blob_fixups: blob_fixups_user_type = {
             ['%s: send hand detect result %d'],
             need_tmp_dir=False,
         ),
+
+    # Disable persistent camera offline/aftersale log archives and NFC debug log spam.
+    'odm/etc/camera/camxoverridesettings.txt': blob_fixup()
+        .regex_replace(r'^offlineLogNumber=\d+', 'offlineLogNumber=0')
+        .regex_replace(r'^customLogNumber=\d+', 'customLogNumber=0'),
+
+    'vendor/etc/libnfc-nci.conf': blob_fixup()
+        .regex_replace(r'^NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
+
+    'vendor/etc/libnfc-nxp.conf': blob_fixup()
+        .regex_replace(r'^NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0')
+        .regex_replace(r'^(NXPLOG_[A-Z]+_LOGLEVEL)=0x0[2-4]', r'\1=0x01'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

@@ -1710,7 +1710,6 @@ vendor/lib64/libjpegencoder.so:vendor/lib64/libjpegencoder_prebuilt.so;FIX_SONAM
 vendor/lib64/libmctfengine_stub.so|9d3b523019c287d1b2a90d0091b69c704aba85d3
 vendor/lib64/libmfGhostDetection.so|9c0ae203e97733584c9a482ca7b83ec86e800620
 vendor/lib64/libmfec.so|8dd46cc093d039d4eea25017e134cd479e4f9c9f
-vendor/lib64/libmialgo.so|07482e9767a8635843719a10ead7a60c96376dd5|52aeaa6062725313158da751c8aa335418ea9618
 vendor/lib64/libmialgo_ai_vision.so|e1314dc16c87b1480b301e473efa66deae63ba91
 vendor/lib64/libmialgo_aihighlight.so|58a872bd9f81974a1f0c9dce20bbbb9c6baa59e6
 vendor/lib64/libmialgoengine.so|1e256abcb804ea2040d5eb99049b40a9651fe6b7
@@ -2113,8 +2112,6 @@ odm/firmware/evass.mbn|24a1f08a0e7b16a8a38796b276103f3563c6ae44
 odm/firmware/evass.mdt|307a779ba979487dba5861e888917565eaa66e4e
 
 # DRM
-vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service|5b3920d74fc49cb9d3f4dbdf6573a86133e58e19
-vendor/bin/qseecomd|c290e87d86af3b04139988fc772b8df8e4b4a43a
 vendor/bin/qwes_cli|62653d793de95b6af8665bd431da19a78ee4250b
 vendor/etc/gpfspath_oem_config.xml|7aeade35b0bbe27530f6aca8c1ed5192a7acf59d
 vendor/etc/init/qseecomd.rc|07e2c9c354d252fcc51612f09f38ccc8e5043fdf
@@ -2122,7 +2119,6 @@ vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc|62999151efe98f6add66e
 vendor/etc/vintf/manifest/vendor.qti.hardware.qseecom@1.0-service.xml|c6c3f9d2aff48547ca941f56100656d36aa09226
 vendor/lib64/com.qti.qseeaon.so|b67fbd3f3b16a2ffeb7c5ec5c65171fa4a4ea88f
 vendor/lib64/com.qti.qseeutils.so|eccc077f75bdc761fb2436e0bfeab9d382b05efd
-vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so|659413fabd600d096efd84abd01ad0360c1b3177
 vendor/lib64/libGPreqcancel.so|0960f40c47c162a1db9578aa2947e938df466dff
 vendor/lib64/libGPreqcancel_svc.so|4a2b1b128c8263a454069070a77214cdde02776c
 vendor/lib64/libQSEEComAPI.so|03a98032f15e61fbb82fb3052310d24e1c878e6e
@@ -2149,7 +2145,7 @@ vendor/lib64/liboemcrypto.so|b546e9b8a64be1abf56dead25511407bd0a6b6ac
 vendor/lib64/libtrustedapploader.so|d08ac215699a6b93aab443b9b5259dd48256e939
 
 # DSP
-vendor/bin/dspservice|b4043536c4a971290e2af741f8a2fbc54bcd3ec3
+# dspservice replaced by vendor/yasvara/fastrpc-daemons (dspservice_yasvara)
 vendor/etc/init/vendor.qti.hardware.dsp-service.rc|8cf97beaec8309796cf3003aed6e52baa42cc8ba
 vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy|cacb134fab84cb55f607fcff11b80481e2a8114d
 vendor/etc/vintf/manifest/vendor.qti.hardware.dsp-service.xml|c02c767856a1e8ef25441f3e0243487ac3829367
@@ -2271,7 +2267,6 @@ vendor/lib64/libtinyxml2_1.so|b4d79225ca3b51a8c4cb356ee1154af1a8eda123
 vendor/lib64/libvmfilexfer.so|cc7397675014a2bcbebefad82b136a330e72c1a9
 
 # Display (Postprocessing)
-vendor/bin/feature_enabler_client|76ea31ca05da5eddbca65066a760e86361d2d5c6
 vendor/bin/hw/vendor.qti.hardware.display.color-service|f2e251502d9cf86c1bff04fdf335e6e35abc0f2f
 vendor/etc/init/feature_enabler_client.rc|6aeee1f0dc59f7e2841b8613e52a1ff81e0a9cae
 vendor/etc/init/vendor.qti.hardware.display.color-service.rc|c9e7bd7964270453b14a5f64d5d08cab4b71a274
@@ -2416,7 +2411,7 @@ odm/etc/disp0/mdss_dsi_o10u_42_02_0a_dsc_vid/mi_gc_2.txt|497a35a5a30c9ee1da8aa19
 odm/etc/disp0/mdss_dsi_o10u_42_02_0a_dsc_vid/mi_gc_3.txt|8cd22328a80565aacf06d2ff4de523c213057fed
 
 # Dolby
-odm/bin/hw/dvs-aidl-service|9a08b626f698da3e4b0dfc4cec6df993f927110d
+# dvs-aidl-service replaced by vendor/yasvara/dvs-stack (dvs-aidl-service_yasvara)
 odm/etc/dolby/dax-default-spatializer.xml|9656c392c8f9f4a71554819b60120cc8ed449b47
 odm/etc/dolby/dax-default.xml|c57f07d30c316f903a4ca1aa42856402cc2e50f8
 odm/etc/init/dvs-aidl-service.rc|429daf2080d6b25e7c075ff244597247a9aacaba
@@ -2454,12 +2449,13 @@ odm/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml|7c8a9f98ea5ed5
 odm/etc/vintf/manifest/vendor.qti.gnss-service.xml|b19bb4f351621af9c9eeb1e74ac5ab5b3787372e
 odm/lib64/vendor.qti.gnss-V7-ndk.so|5c3157b20ca7fdcaf7b39947c1bf6401ef3d0333
 odm/lib64/vendor.qti.gnss-service.so|e2ed7660687ec9d223130f7caab92fa703588f10
-vendor/bin/loc_launcher|26c7ec45e65fc721de11263c5ec1c767522d8607
+# Dropped: redundant wrapper; xtra-daemon_yasvara is launched directly via xtra-daemon.rc
+# vendor/bin/loc_launcher|26c7ec45e65fc721de11263c5ec1c767522d8607
 vendor/bin/xtra-daemon|8cad416c4bebddef824f1471390046ce43fad845
 vendor/etc/apdr.conf|09909ef547ca1f0fe59608850cf1481714c56433
 vendor/etc/gps.conf|c8d17c4ef11409d7c40c53221eb532a26dcf241a
 vendor/etc/gps_diag.cfg|7fa512cc2d761c3640297f82dfa363645676d3fc
-vendor/etc/init/loc-launcher.rc|b1422d7deab218570019887dcac97d175f401cea
+# vendor/etc/init/loc-launcher.rc|b1422d7deab218570019887dcac97d175f401cea
 vendor/etc/lowi.conf|94a2b9679e0a6e53af61477e0a565d13216c45c5
 vendor/etc/sap.conf|8a9130e250dbf39f1db455d4f0af978be9cc53bd
 vendor/etc/seccomp_policy/gnss@2.0-base.policy|3685a63d25f3795d257218a83816f918d942ab8d
@@ -2509,9 +2505,7 @@ vendor/lib64/libwifiobserver.so|741e3568c40b6d8f9a6ae747d4f2e6f11c0d5709
 vendor/lib64/libxtadapter.so|c26398051161a6cd279974c46a539bc6411549f3
 
 # Gatekeeper
-vendor/bin/hw/android.hardware.gatekeeper-service-qti|50c63b7bbc67973f0f95244e44365f22edcaa5e4
 vendor/etc/init/android.hardware.gatekeeper-service-qti.rc|ca6d70f6e04cebf079d254b31750e9da9f663bdf
-vendor/lib64/hw/libqtigatekeeper.so|f6fe8e6d72682187570ab7a1d12b9b556993c9e1
 
 # Graphics
 vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.api35.apk|9c900f8c963ce2359900b7fab26d52ffc4edefa2
@@ -2591,7 +2585,6 @@ vendor/bin/vendor_modprobe.sh|a6d743f391f5512234529e928a8dc000da5ac267
 vendor/etc/init/hw/init.qti.kernel.target.rc|6368979b9a857c6c3c1c61dc67bd5006bea0dfc6
 
 # Keymint
-vendor/bin/hw/android.hardware.security.keymint-service-qti|15fae3a36f7dbea6369360a69619931974791d95
 vendor/etc/init/android.hardware.security.keymint-service-qti.rc|def9c57d24716982cdb75626cca8f73dbcbd0d9e
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml|f219d116d2b525cadd038255cfb69b314a9b4107
 vendor/lib64/libkeymasterdeviceutils.so|c5d86e963dbc3e7ed601cc80418d7b096afc1f8f
@@ -2645,17 +2638,6 @@ vendor/etc/media_codecs_performance_tuna_v0.xml|7f9a31bd4f7fb85b2fa9d79e923c0401
 vendor/etc/media_codecs_tuna_v0.xml|30051994e716861318bd91a7436f03160e613e48
 vendor/etc/media_tuna_v0/video_system_specs.json|ca38f724ad5c84d35b9c18d07f25d30e31bc35c1
 
-# MiSys (HypSys) - MiuiCamera proxies its watermark staging writes through this
-# Video SR - pinned from OS3.0.305.0.WOLCNXM, Global/HOS4 does not ship them. HOS4 libmialgo looks models up in /odm/etc/display/ by ro.soc.model.
-odm/etc/display/sm8735_sr_2x_y1280x720.dlc|84c5904fd51e64d9e03ca4de7e8bbbbf8a7632f7
-odm/etc/display/sm8735_sr_2x_y720x1280.dlc|8ab2846ce1fa2510d707b6b828ddac79a5413e44
-odm/etc/display/sm8735_sr_3x_y544x960.dlc|cdcde065d2ae8941b68381d90f040f3ab112fc25
-odm/etc/display/sm8735_sr_3x_y960x544.dlc|e1f36afe519e4836facd1a09ba419464e533c046
-odm/etc/display/sm8735_sr_5x_y384x640.dlc|e8171d2ff14e781020d141f75b793310e9651045
-odm/etc/display/sm8735_sr_5x_y640x384.dlc|a7a81a79a2245a1df5a337d32b3e23aa70591033
-vendor/lib64/libqcodec2_srfilter.so|19334def49a9d0b097348385011ae9a47992320c
-
-vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so|ce8995b6f1679a1dfaa8cde30c6c8604ebb49d4b
 # NFC
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf|47ab12045fc7597f91ad9516d97cbbff8d692808
 odm/etc/libnfc-nxp.conf:vendor/etc/libnfc-nxp.conf|ff55d99bac684c2334d57ad0258f11521fee9692
@@ -2696,9 +2678,7 @@ vendor/lib64/libQnnModelDlc.so|e4cfa6b83bc0518bc495d113d7f998ffb6eadd89
 vendor/lib64/libQnnSaver.so|9e35c05a267a275a710f1f2e2c5f020187969e8e
 vendor/lib64/libQnnSystem.so|284d584419bdfefb638946ee15dc3ca01f571cd2
 
-# Peripheral manager
-vendor/bin/pm-proxy|d52d51798498e5f8718d6441ecb79b4fdcff0002
-vendor/bin/pm-service|0b3714795fdd2ec1a75389871be33ed468f6fded
+# Peripheral manager (pm-service, pm-proxy replaced by vendor/yasvara/pm-stack)
 vendor/lib64/libperipheral_client.so|543651f56f2b975c2ff2a36ab0003d9bd163f3fb
 
 # Power-off alarm
@@ -2731,11 +2711,12 @@ vendor/lib64/vendor.qti.snapdragonServices-V1-ndk.so|45954cc41f8c50ffc618aabf906
 vendor/lib64/vendor.qti.snapdragonServices.qape-V1-ndk.so|87eafe9df5b908badc908eacff3054f7ddf7f138
 
 # QMI
-vendor/bin/qmipriod|cddbfdd7518ade960ee49bafccc0384df5fe50a9
+# Dropped: deadblob (binds dropped nicmd socket and deadlocks)
+# vendor/bin/qmipriod|cddbfdd7518ade960ee49bafccc0384df5fe50a9
 vendor/bin/qrtr-cfg|27e5c6c83b70a7b38eb6010145cfe1bf0172d53d
 vendor/bin/qrtr-lookup|38b94fdb6149e79394481a8f8ddd9e8e15ac0772
 vendor/bin/qrtr-ns|19e80c06464498c3288970bbc5b6a6fe8a0cf589
-vendor/etc/init/qmipriod.rc|94500dd5dc514fbb506ad8259a69ca57f4db72d6
+# vendor/etc/init/qmipriod.rc|94500dd5dc514fbb506ad8259a69ca57f4db72d6
 vendor/etc/init/vendor.qti.smp2p.rc|30cb611274c7ea8510b6ca0bcbda20961e90cab4
 vendor/etc/seccomp_policy/qti-systemd.policy|e3e2cff1f0304fd17e512dcf976b1ca0cc9fffd5
 vendor/lib64/libdiag.so|1b6b9a7dbbbdc3d88a3b6e3fefc8a391b4c570bc
@@ -2833,8 +2814,10 @@ vendor/bin/imsdaemon|fb330f92f2fc60ab07d87dfea662cedc5c746ce5
 vendor/bin/pd-mapper|615cb4542d7233fb968408b972ddeedddc4e864a
 vendor/bin/qwesd|c539268dc2a6d1fa0f408f2fc6d95b92e999218f
 vendor/bin/rmt_storage|446895d8e5eec0ed928b6d6d01ea5d58913b6f97
-vendor/bin/shsusrd|ab22c3e3c0c0155064e1cb23df5c24952ce9b70a
-vendor/bin/ssgtzd|46b490e67cac4209973f4b3a237edde96447ad74
+# Dropped: idle deadblob (rmnet_shs.ko handles autonomous fallback; 0 shsc_socket peers)
+# vendor/bin/shsusrd|ab22c3e3c0c0155064e1cb23df5c24952ce9b70a
+# Replaced by ssgtzd_yasvara
+# vendor/bin/ssgtzd|46b490e67cac4209973f4b3a237edde96447ad74
 vendor/bin/tftp_server|a06d6b67f28fc13c2a99ed06d7ebcaafe39d4c8c
 vendor/etc/data/dsi_config.xml|633682956b00da32e155b9676018d7a3444e9138
 # Replaced by yasvara_rild / imsdaemon_yasvara
@@ -2846,7 +2829,7 @@ vendor/etc/data/dsi_config.xml|633682956b00da32e155b9676018d7a3444e9138
 # Replaced by yasvara_rild
 # vendor/etc/init/qcrilNrd.rc|474aab899603db00cfb816380bc7ade8442f0d11
 vendor/etc/init/qwesd.rc|e1af363d8301a84db78533e1ef846b061f010de0
-vendor/etc/init/shsusrd.rc|22ff980a8daaf62fd091485541a4c8c10fdeb4a9
+# vendor/etc/init/shsusrd.rc|22ff980a8daaf62fd091485541a4c8c10fdeb4a9
 vendor/etc/init/ssgtzd.rc|4dd5c2fd8cdda2b8b49891d2e39c139c7eb0dce1
 vendor/etc/init/vendor.qti.rmt_storage.rc|bc212c6353c2ded44ae4d759605fbbe55aa4fa3f
 vendor/etc/init/vendor.qti.tftp.rc|e06161bd3638dc952f360f238ba672d591f6d28b
@@ -3074,7 +3057,6 @@ vendor/lib64/libstnfc-streset.so|0de256afb632ceacab1b86cd9ce2ad0be1415ab4
 vendor/lib64/vendor.xiaomi.hardware.aidl.mtdservice-V1-ndk_platform.so|e3351b6c51e3ab6053c998bd15f0963e4647db6d
 
 # SMC Invoke
-vendor/bin/hw/vendor.qti.hardware.minkipcbinder@1.0-service|ca525a49359c7bb6c2ba368e3195bafd9bb0d659
 vendor/etc/init/vendor.qti.hardware.minkipcbinder@1.0-service.rc|6e78beaed7c1de2503fac945779f49cf15b4ea12
 vendor/etc/vintf/manifest/vendor.qti.hardware.minkipcbinder-service.xml|8a5bd3223463b5dfcf6baf1cf6fa936565302fff
 vendor/lib64/libminkdescriptor.so|a6567d3fe321b3b019739070c50ed574d963b219

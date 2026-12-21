@@ -23,10 +23,8 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object
 # Media
 android.hardware.media.c2.IComponentStore/vendor0_software                   u:object_r:hal_codec2_service:s0
 android.hardware.media.c2.IComponentStore/xiaomi                   u:object_r:hal_codec2_service:s0
+android.hardware.media.c2.IComponentStore/yasvara_video            u:object_r:hal_codec2_service:s0
 vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default                       u:object_r:hal_mediaeventgatherservice_service:s0
-
-# MiSys
-vendor.xiaomi.hardware.misys.common.IMiSysImpl/default     u:object_r:hal_misys_vendor_service:s0
 
 # Touchfeature
 vendor.xiaomi.hw.touchfeature.ITouchFeature/default          u:object_r:hal_touchfeature_xiaomi_service:s0

@@ -88,13 +88,12 @@
 # GNSS
 /(odm|vendor|vendor/odm|system/vendor/odm)/bin/hw/android\.hardware\.gnss.*-service-qti u:object_r:vendor_hal_gnss_qti_exec:s0
 
-# HypSys
-
 # Keymint
 /vendor/bin/hw/android\.hardware\.authsecret-service\.nxp u:object_r:hal_authsecret_default_exec:s0
 
 # Media
 /vendor/bin/hw/android\.hardware\.media\.c2-mi-service u:object_r:mediacodec_exec:s0
+/vendor/bin/hw/vendor\.yasvara\.media\.c2video-service u:object_r:mediacodec_exec:s0
 
 # Partition Mountpoints
 /bt_firmware(/.*)?                                      u:object_r:bt_firmware_file:s0
@@ -160,6 +159,3 @@
 
 # Label device node of tee_device
 /dev/tee0 u:object_r:tee_device:s0
-
-# MiSys (HypSys) vendor HAL
-/vendor/bin/hypsys_vendor    u:object_r:hal_misys_vendor_exec:s0

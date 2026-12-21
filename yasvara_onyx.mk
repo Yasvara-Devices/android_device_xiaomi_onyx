@@ -143,8 +143,25 @@ PRODUCT_VENDOR_PROPERTIES += \
     dalvik.vm.heaptargetutilization=0.65 \
     dalvik.vm.heapminfree=8m \
     dalvik.vm.heapmaxfree=32m \
+    dalvik.vm.enable_time_based_gc_trigger=true \
+    dalvik.vm.heap-memory-gc-cost-factor=0.59 \
     dalvik.vm.dex2oat-Xms=64m \
-    dalvik.vm.dex2oat-Xmx=768m
+    dalvik.vm.dex2oat-Xmx=768m \
+    dalvik.vm.dex2oat-flags=--inline-max-code-units=48 --inline-max-instructions-for-small-method=6 --inline-max-total-instructions=1536 --inline-max-cumulated-dex-registers=48
+
+# Yasvara Wave-4: ART 17 inliner tuning for Cortex-A720 (compensates enable_inliner_weights=ENABLED
+# where a ref field getter costs 4 > default small-method floor 3) + boot image parity.
+PRODUCT_DEX_PREOPT_DEFAULT_FLAGS += \
+    --inline-max-code-units=48 \
+    --inline-max-instructions-for-small-method=6 \
+    --inline-max-total-instructions=1536 \
+    --inline-max-cumulated-dex-registers=48
+
+PRODUCT_DEX_PREOPT_BOOT_FLAGS += \
+    --inline-max-code-units=48 \
+    --inline-max-instructions-for-small-method=6 \
+    --inline-max-total-instructions=1536 \
+    --inline-max-cumulated-dex-registers=48
 
 # EXTREME: Strip ALL debug info from dexpreopt output
 # Removes .debug_* sections from .odex files → -30-80MB system-wide
@@ -180,7 +197,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.traced_perf.enable=0 \
     ro.logd.kernel=false \
     logd.logpersistd.enable=false \
-    persist.logd.logpersistd=clear
+    persist.logd.logpersistd=clear \
+    persist.bluetooth.btsnooplogmode=disabled
 
 # ART lock profiling disabled — removes overhead in userdebug builds
 PRODUCT_PROPERTY_OVERRIDES += \

@@ -156,6 +156,13 @@ on post-fs-data
 
     # Camera
     mkdir /data/vendor/camera 0777 camera camera
+    chmod 0777 /data/vendor/camera
+    mkdir /data/vendor/camera/watermarks 0777 camera camera
+    chmod 0777 /data/vendor/camera/watermarks
+    mkdir /data/vendor/camera/video_watermarks 0777 camera camera
+    chmod 0777 /data/vendor/camera/video_watermarks
+    mkdir /data/vendor/camera/fonts 0777 camera camera
+    chmod 0777 /data/vendor/camera/fonts
     mkdir /data/vendor/camera/offlinelog 0777 cameraserver audio
     mkdir /data/vendor/camera/aftersalelog 0777 cameraserver audio
     # MIUI ADD: Camera_PerformanceEnhance
@@ -369,7 +376,7 @@ on property:wifi.active.interface=wlan0
     write /sys/class/net/wlan0/queues/rx-3/rps_flow_cnt 4096
     write /sys/class/net/wlan0/queues/rx-4/rps_flow_cnt 4096
 
-service cnss-daemon /system/vendor/bin/cnss-daemon -n -l --max_file_count 3 --max_file_size 20
+service cnss-daemon /system/vendor/bin/cnss-daemon -n
     override
     class late_start
     user system

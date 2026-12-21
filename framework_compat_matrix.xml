@@ -45,15 +45,22 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- MiSys (HypSys). MiuiCamera stages its watermark layout/assets through
-         IMiSysImpl; without this the device manifest entry has no matrix side
-         and VINTF reports the build INCOMPATIBLE. -->
+    <!-- Qualcomm Hardware Control Proxy (QHCP), declared in vendor qms-saidl.xml. -->
     <hal format="aidl" optional="true">
-        <name>vendor.xiaomi.hardware.misys.common</name>
-        <version>3</version>
+        <name>vendor.qti.qhcp</name>
+        <version>1</version>
         <interface>
-            <name>IMiSysImpl</name>
+            <name>IQHDC</name>
             <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- Yasvara Codec2 video component store, declared in vendor.yasvara.media.c2video-service.xml. -->
+    <hal format="aidl" optional="true">
+        <name>android.hardware.media.c2</name>
+        <version>1</version>
+        <interface>
+            <name>IComponentStore</name>
+            <instance>yasvara_video</instance>
         </interface>
     </hal>
 </compatibility-matrix>
