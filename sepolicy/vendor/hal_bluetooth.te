@@ -1,2 +1,6 @@
 allow hal_bluetooth_default vendor_mac_vendor_data_file:dir search;
 allow hal_bluetooth_default vendor_mac_vendor_data_file:file { open read };
+# QTI BT HAL attempts runtime property_set("bluetooth.hfp.swb.supported"),
+# which is a system_vendor_config_prop restricted to vendor_init by neverallow.
+# Property is set statically in properties/vendor.prop instead.
+dontaudit hal_bluetooth_default bluetooth_config_prop:property_service set;

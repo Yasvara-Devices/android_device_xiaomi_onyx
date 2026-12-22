@@ -173,9 +173,9 @@ BOARD_KERNEL_CMDLINE := \
     mitigations=off \
     nowatchdog \
     loglevel=0 \
-    swinfo.fingerprint=$(YASVARA_VERSION) \
-    mtdoops.fingerprint=$(YASVARA_VERSION) \
-    bootmonitor.fingerprint=$(YASVARA_VERSION)
+    swinfo.fingerprint=1.0-onyx \
+    mtdoops.fingerprint=1.0-onyx \
+    bootmonitor.fingerprint=1.0-onyx
 
 
 BOARD_BOOTCONFIG := \

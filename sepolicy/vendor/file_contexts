@@ -159,3 +159,4 @@
 
 # Label device node of tee_device
 /dev/tee0 u:object_r:tee_device:s0
+

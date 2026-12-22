@@ -233,15 +233,15 @@ on post-fs-data
     restorecon /sys/class/thermal/thermal_message/boost
 
     # add torch node for cit && mmi
-    chown system system /sys/class/leds/led:torch_0/brightness
+    chown system camera /sys/class/leds/led:torch_0/brightness
     chown system system /sys/class/leds/led:torch_1/brightness
     chown system system /sys/class/leds/led:torch_2/brightness
-    chown system system /sys/class/leds/led:torch_3/brightness
+    chown system camera /sys/class/leds/led:torch_3/brightness
     chown system system /sys/class/leds/led:flash_0/brightness
     chown system system /sys/class/leds/led:flash_1/brightness
     chown system system /sys/class/leds/led:flash_2/brightness
     chown system system /sys/class/leds/led:flash_3/brightness
-    chown system system /sys/class/leds/led:switch_0/brightness
+    chown system camera /sys/class/leds/led:switch_0/brightness
     chown system system /sys/class/leds/led:switch_1/brightness
     chown system system /sys/class/leds/led:switch_2/brightness
     chown system system /sys/class/leds/led:switch_3/brightness

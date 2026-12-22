@@ -229,6 +229,7 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.xiaomi \
+    fingerprint.goodix_fod.default.oss \
     libudfpshandler
 
 PRODUCT_COPY_FILES += \
@@ -710,6 +711,7 @@ PRODUCT_PACKAGES += \
 # Camera (OSS Lazy AIDL Camera Provider) & vendor HIDL/AIDL runtime deps
 PRODUCT_PACKAGES += \
     vendor.qti.camera.provider-service_64_yasvara \
+    libmicamera_fps_checker_yasvara \
     android.hidl.allocator@1.0.vendor \
     qti-audio-types-aidl-V1-ndk.vendor
 

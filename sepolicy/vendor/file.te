@@ -59,3 +59,4 @@ type vendor_display_data_file, data_file_type, file_type;
 
 # Hentak tagger session memory (memfd) the vibrator HAL shares with audioserver.
 type hal_vibrator_default_tmpfs, file_type;
+type sysfs_torch, fs_type, sysfs_type;

@@ -20,3 +20,28 @@ cc_library {
     ],
     defaults: ["xiaomi_hardware_biometrics_config_default"],
 }
+
+cc_library_shared {
+    name: "fingerprint.goodix_fod.default.oss",
+    stem: "fingerprint.goodix_fod.default",
+    overrides: ["fingerprint.goodix_fod.default"],
+    device_specific: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: [
+        "GoodixFodHal.cpp",
+        "GoodixTaCore.cpp",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    header_libs: [
+        "//hardware/xiaomi:xiaomifingerprint_headers",
+        "libhardware_headers",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-O3",
+    ],
+}
