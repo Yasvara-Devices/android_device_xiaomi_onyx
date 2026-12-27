@@ -63,8 +63,6 @@ lib_fixups: lib_fixups_user_type = {
     (
         'vendor.qti.diaghal-V1-ndk',
         'vendor.qti.diaghal@1.0',
-        'vendor.qti.ims.uceaidlservice-V1-ndk',
-        'vendor.qti.ImsRtpService-V1-ndk',
         'vendor.qti.qccsyshal_aidl-V1-ndk',
     ): lib_fixup_vendor_suffix,
 }
@@ -455,21 +453,21 @@ blob_fixups: blob_fixups_user_type = {
             '',
         ),
 
-    # THP tuning. `ic_rate_game` is the NT38771's physical scan rate and is
-    # hard-capped at 240 (writing 300/480/960 to /proc/xm_htc_report_rate all read
-    # back 240); `rate_game` is what the HAL emits to evdev, and 480 is a 2x
-    # interpolation of that 240 Hz scan. 480 is the ceiling — 960 is rejected and
-    # falls the pipeline back to 240. Measured on device: median inter-report
-    # interval 4.16 ms -> 2.08 ms, and dynamic_fps_report=0 lifts the sustained
-    # average from 378 Hz to 425 Hz by not scaling the rate down with app FPS.
-    # zone_corner_...=200000 suppresses a stationary corner contact after 200 ms
-    # and re-detects it as a new one, which is the MLBB analog "releases by
-    # itself" bug; 1 s is long enough that a moving thumb never trips it.
+    # Unified Pure-Hardware 1:1 THP tuning: native 240 Hz (1x) IC + THP default
+    # across all apps and games (preserving 500 ms auto-idle op_mode=2 sleep and
+    # opt-in 480 Hz super-report / mode 20000 monotone PCHIP), zero Kalman
+    # prediction/smoothing, and 2-3 px noise-floor deadzones.
     (
         'odm/firmware/o10u_nova_csot_thp_config.ini',
         'odm/firmware/o10u_nova_tm_thp_config.ini'
     ): blob_fixup()
-        .regex_replace(r'(?m)^(\s*)rate_game=240$', r'\g<1>rate_game=480')
+        .regex_replace(r'(?m)^(\s*)ic_rate_normal=120$', r'\g<1>ic_rate_normal=240')
+        .regex_replace(r'(?m)^(\s*)rate_normal=120$', r'\g<1>rate_normal=240')
+        .regex_replace(r'(?m)^(\s*)rate_game=480$', r'\g<1>rate_game=240')
+        .regex_replace(r'(?m)^(\s*)ic_rate_vsync=60$', r'\g<1>ic_rate_vsync=240')
+        .regex_replace(r'(?m)^(\s*)rate_vsync=60$', r'\g<1>rate_vsync=240')
+        .regex_replace(r'(?m)^(\s*)idle_game=10000$', r'\g<1>idle_game=500')
+        .regex_replace(r'(?m)^(\s*)idle_baseline_time_game=9500$', r'\g<1>idle_baseline_time_game=400')
         .regex_replace(
             r'(?m)^(\s*)dynamic_fps_report=1$',
             r'\g<1>dynamic_fps_report=0',
@@ -478,12 +476,6 @@ blob_fixups: blob_fixups_user_type = {
             r'(?m)^(\s*)zone_corner_report_time_limit_after_move=200000$',
             r'\g<1>zone_corner_report_time_limit_after_move=1000000',
         )
-        # Shrink the always-on landscape game edge strips and corner hold-off for
-        # onyx's flat 447 ppi panel (~1.1 mm strips, ~2.3 mm corners). Stock
-        # 60/70/100 px zones are sized for curved panels and overlap game HUD
-        # buttons (25-51 px from the bezel), delaying taps 41-79 ms even with
-        # mode 7 (edge filter) set to 0. Pentas Low/Mid/High (cornerfilter_area_step*)
-        # remains intact.
         .regex_replace(
             r'(?m)^(\s*)game_long_side_for_horizon=60$',
             r'\g<1>game_long_side_for_horizon=20',
@@ -496,19 +488,20 @@ blob_fixups: blob_fixups_user_type = {
             r'(?m)^(\s*)game_new_corner_size=100$',
             r'\g<1>game_new_corner_size=40',
         )
-        # Pentas's Fast touch response, the base the HAL's mode 206 widens from for
-        # Stable. Kalman prediction is what overshoots a flick (8.6 px -> ~1 px); no
-        # HAL mode reaches it. Numbers in lab/touch-stutter/README.md.
         .regex_replace(r'(?m)^(\s*)kalman_predict_en=1$', r'\g<1>kalman_predict_en=0')
-        .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis=6$', r'\g<1>move_jitter_lock_dis=3')
-        .regex_replace(
-            r'(?m)^(\s*)stable_jitter_lock_dis_game_mode=10$',
-            r'\g<1>stable_jitter_lock_dis_game_mode=5',
-        )
-        .regex_replace(
-            r'(?m)^(\s*)first_jitter_lock_dis_game_mode=30$',
-            r'\g<1>first_jitter_lock_dis_game_mode=15',
-        )
+        .regex_replace(r'(?m)^(\s*)kalman_filter_smooth_en=1$', r'\g<1>kalman_filter_smooth_en=0')
+        .regex_replace(r'(?m)^(\s*)center_value=400$', r'\g<1>center_value=420')
+        .regex_replace(r'(?m)^(\s*)center_area=7$', r'\g<1>center_area=6')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis=32$', r'\g<1>first_jitter_lock_dis=4')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_game_mode=(?:30|20)$', r'\g<1>first_jitter_lock_dis_game_mode=4')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_max=32$', r'\g<1>first_jitter_lock_dis_max=4')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_min=20$', r'\g<1>first_jitter_lock_dis_min=4')
+        .regex_replace(r'(?m)^(\s*)stable_jitter_lock_dis=10$', r'\g<1>stable_jitter_lock_dis=4')
+        .regex_replace(r'(?m)^(\s*)stable_jitter_lock_dis_game_mode=10$', r'\g<1>stable_jitter_lock_dis_game_mode=4')
+        .regex_replace(r'(?m)^(\s*)big_thumb_lock_dis=75$', r'\g<1>big_thumb_lock_dis=8')
+        .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis=6$', r'\g<1>move_jitter_lock_dis=0')
+        .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis_max=6$', r'\g<1>move_jitter_lock_dis_max=0')
+        .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis_min=2$', r'\g<1>move_jitter_lock_dis_min=0')
         .regex_replace(
             r'(?m)^(\s*)first_jitter_stable_frame_game_mode=36$',
             r'\g<1>first_jitter_stable_frame_game_mode=18',
@@ -653,14 +646,6 @@ blob_fixups: blob_fixups_user_type = {
     # provide it. A17 libion is a stub (ION is gone on GKI), which is enough.
     'odm/lib64/anc.hal.so': blob_fixup()
         .add_needed('libion.so'),
-
-    'vendor/bin/nv_mac': blob_fixup()
-        # Bypass libqcrilNrFramework/QtiSharedMutex __cxa_finalize SIGSEGV on exit:
-        # replace main()'s `autiasp; ret` (with w0=0) with `mov x8, #94; svc #0` (exit_group(0)).
-        .sig_replace(
-            'fd 7b 45 a9 ff 43 02 91 bf 23 03 d5 c0 03 5f d6',
-            'fd 7b 45 a9 ff 43 02 91 c8 0b 80 d2 01 00 00 d4',
-        ),
 
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(
@@ -817,9 +802,6 @@ blob_fixups: blob_fixups_user_type = {
             ['[%s] Skipping empty output buffer'],
             need_tmp_dir=False,
         ),
-
-    'vendor/lib64/libqcrilNrVoiceModule.so': blob_fixup()
-        .sig_replace('a1 00 80 52 22', 'a1 00 80 52 02'),
 
     'vendor/lib64/libultrahdr_prebuilt.so': blob_fixup()
         .replace_needed(

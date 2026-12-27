@@ -142,11 +142,11 @@ PRODUCT_VENDOR_PROPERTIES += \
     dalvik.vm.heapsize=768m \
     dalvik.vm.heaptargetutilization=0.65 \
     dalvik.vm.heapminfree=8m \
-    dalvik.vm.heapmaxfree=32m \
+    dalvik.vm.heapmaxfree=64m \
     dalvik.vm.enable_time_based_gc_trigger=true \
     dalvik.vm.heap-memory-gc-cost-factor=0.59 \
     dalvik.vm.dex2oat-Xms=64m \
-    dalvik.vm.dex2oat-Xmx=768m \
+    dalvik.vm.dex2oat-Xmx=512m \
     dalvik.vm.dex2oat-flags=--inline-max-code-units=48 --inline-max-instructions-for-small-method=6 --inline-max-total-instructions=1536 --inline-max-cumulated-dex-registers=48
 
 # Yasvara Wave-4: ART 17 inliner tuning for Cortex-A720 (compensates enable_inliner_weights=ENABLED
@@ -179,9 +179,9 @@ PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
 PRODUCT_SYSTEM_PROPERTIES += \
     dalvik.vm.usap_pool_enabled=false
 
-# ART GC tuning for 12GB RAM — allow bigger heap before GC triggers
+# ART GC tuning for 12GB RAM — allow bigger heap before GC triggers (AOSP default is 2.0)
 PRODUCT_PROPERTY_OVERRIDES += \
-    dalvik.vm.foreground-heap-growth-multiplier=1.5
+    dalvik.vm.foreground-heap-growth-multiplier=2.5
 
 # madvise: Prefetch art files up to 200MB into page cache
 # vdex/odex already set to 100MB by AOSP runtime_libart.mk

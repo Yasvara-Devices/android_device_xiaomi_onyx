@@ -26,6 +26,11 @@ on early-boot
     mkdir /data/vendor/modem 0777 root root
     mkdir /data/vendor/modem/diag_logs 0777 root root
 
+    # WLAN / WPSS cold-boot bringup (replaces proprietary init.vendor.wlan.rc;
+    # dead wifi_qos_daemon entry intentionally dropped)
+    write /sys/kernel/icnss/wlan_en_delay 1000
+    write /sys/kernel/icnss/wpss_boot 1
+
     # Fingerprint
     chown system graphics /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
     chmod 0664 /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
@@ -366,6 +371,18 @@ on property:sys.boot_completed=1
     write /sys/class/net/wlan0/queues/rx-2/rps_flow_cnt 4096
     write /sys/class/net/wlan0/queues/rx-3/rps_flow_cnt 4096
     write /sys/class/net/wlan0/queues/rx-4/rps_flow_cnt 4096
+
+    # Yasvara Wave 3C: Hardware L3 MPAM cache portioning (6 ways: 0x3f).
+    # Isolate background tasks to 2 of 6 L3 ways (0x03) so they cannot evict
+    # foreground/SurfaceFlinger/SystemUI hot L3 lines (default stays 0x3f).
+    mkdir /config/qcom_mpam/bg 0755 root system
+    write /config/qcom_mpam/bg/schemata "L3:cpbm=0x03,slc_partid=3"
+    chown root system /config/qcom_mpam/bg/tasks
+    chmod 0664 /config/qcom_mpam/bg/tasks
+    mkdir /config/qcom_mpam/fg 0755 root system
+    write /config/qcom_mpam/fg/schemata "L3:cpbm=0x3f,slc_partid=3"
+    chown root system /config/qcom_mpam/fg/tasks
+    chmod 0664 /config/qcom_mpam/fg/tasks
 
 # wlan0 is created after sys.boot_completed=1 (when qca_cld3_wcn7750 loads FW),
 # so apply RFS on all 5 RX queues whenever Wi-Fi brings wlan0 online.

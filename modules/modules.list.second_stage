@@ -41,6 +41,7 @@ mpam.ko
 cpu_mpam.ko
 platform_mpam.ko
 mpam_msc.ko
+mpam_msc_slc.ko
 slc_mpam.ko
 cpucp_log.ko
 sys_pm_vx.ko

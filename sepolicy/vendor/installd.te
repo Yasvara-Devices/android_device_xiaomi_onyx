@@ -1,0 +1,2 @@
+# Silence benign mountpoint probing on /vendor/dsp during installd storage scans.
+dontaudit installd adsprpcd_file:dir getattr;

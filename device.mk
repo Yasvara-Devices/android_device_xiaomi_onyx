@@ -58,7 +58,6 @@ PRODUCT_PACKAGES += \
 
 # Audio
 PRODUCT_PACKAGES += \
-    audio.bluetooth.default \
     audio.r_submix.default \
     audio.usb.default \
 
@@ -165,7 +164,9 @@ PRODUCT_COPY_FILES += \
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth.audio-impl
+    android.hardware.bluetooth-service.yasvara \
+    yasvara_btaudio_offload_if \
+    yasvara_bluetooth_audio_sw
 
 PRODUCT_PACKAGES += \
     lib_bt_aptx \
@@ -534,6 +535,16 @@ PRODUCT_PACKAGES += \
     pm-proxy_yasvara \
     cnss-daemon_yasvara \
     libqmi_cci_yasvara \
+    libqmi_common_so_yasvara \
+    libqmi_encdec_yasvara \
+    libqmi_csi_yasvara \
+    libqrtr_yasvara \
+    libqrtrclient_yasvara \
+    libpdmapper_yasvara \
+    libpdnotifier_yasvara \
+    libtime_genoff_yasvara \
+    libdsutils_yasvara \
+    libdiag_yasvara \
     yasvara_rild
 
 PRODUCT_PACKAGES += \

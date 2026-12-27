@@ -1,0 +1,3 @@
+# Silence benign mountpoint probing during installd storage scans.
+dontaudit installd { configfs mnt_user_file mnt_product_file mnt_vendor_file }:dir search;
+dontaudit installd { cache_file overlayfs_file metadata_file }:dir getattr;

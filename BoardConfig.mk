@@ -16,6 +16,8 @@ BOARD_OTA_EXTRA_ARGS := --enable_replace_zstd=true
 
 # 8 Scudo TSDs instead of 2: less allocator lock contention in threaded apps.
 MALLOC_SCUDO_TSDS_MAX := true
+# Disable Scudo per-malloc zero-filling (-DSCUDO_ZERO_CONTENTS) for max allocator throughput.
+MALLOC_ZERO_CONTENTS := false
 
 AB_OTA_PARTITIONS := \
     boot \
@@ -136,9 +138,8 @@ BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 
 TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_PRODUCT=$(PRODUCT_DEVICE)
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8735
-# Clang 21, the toolchain this kernel tree is validated with. clang-stable
-# (r596125, Clang 22) ships a libclang that bindgen cannot load.
-TARGET_KERNEL_CLANG_VERSION := r563880c
+# Clang 24.0.1 (r639965): verified compatible with kernel Rust bindgen probe.
+TARGET_KERNEL_CLANG_VERSION := r639965
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/sun_perf.config \

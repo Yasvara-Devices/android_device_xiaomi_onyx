@@ -42,7 +42,6 @@ ro.lmk.psi_complete_stall_ms=700
 ro.lmk.swap_util_max=80
 ro.lmk.swap_free_low_percentage=10
 ro.lmk.kill_timeout_ms=150
-ro.lmk.swap_compression_ratio=3
 
 # Phantom process monitoring — disabled to keep game subprocesses alive
 persist.sys.fflag.override.settings_enable_monitor_phantom_procs=false
