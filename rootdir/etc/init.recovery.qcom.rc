@@ -80,7 +80,9 @@ on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
     stop adbd
     stop pulih_mtpd
     setprop sys.usb.ffs.mtp.ready 0
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/os_desc/use 0
+    rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2
 
 on property:sys.usb.config=mtp,adb && property:sys.usb.ffs.ready=1 && property:sys.usb.ffs.mtp.ready=1 && property:sys.usb.configfs=1
@@ -105,9 +107,7 @@ on fs
     # Mount point for Pulih USB OTG auto-mounter (FAT32 / exFAT / NTFS3 / ext4 / f2fs)
     mkdir /mnt/usbotg 0775 root system
 
-    # Mount pstore early so Pulih captures console-ramoops / dmesg-ramoops / pmsg-ramoops from failed OS boots
-    mkdir /sys/fs/pstore 0755 root system
-    mount pstore pstore /sys/fs/pstore
+    # /sys/fs/pstore is already mounted in /init.rc (on init); remounting here triggers SELinux mounton denial.
 
     # Mount /metadata early (<5ms) rw for adb_keys, recovery_theme.bin, boot_canary.bin & pasang OTA state
     mkdir /metadata 0775 root system

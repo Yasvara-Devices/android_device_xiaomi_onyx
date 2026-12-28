@@ -7,7 +7,7 @@ pinctrl-spmi-gpio.ko
 pinctrl-spmi-mpp.ko
 gpio-mi-t1.ko
 pci-msm-drv.ko
-clk-scmi.ko
+scmi-clk.ko
 evacc-tuna.ko
 debugcc-tuna.ko
 videocc-tuna.ko

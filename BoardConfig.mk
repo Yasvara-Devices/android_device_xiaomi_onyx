@@ -238,6 +238,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/wlan/qcacld-3.0 \
     qcom/opensource/bt-kernel \
     nxp/opensource/driver
+TARGET_KERNEL_RUST_FORGE := true
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
