@@ -71,7 +71,8 @@ PRODUCT_PACKAGES += \
 
 # Alih: translates a game's text in place. Bound only while such a game runs.
 PRODUCT_PACKAGES += \
-    Alih
+    Alih \
+    AlihBridge
 
 # Rekam: screen recorder. Its engine process exists only while recording.
 PRODUCT_PACKAGES += \
