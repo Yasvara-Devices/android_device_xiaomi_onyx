@@ -168,11 +168,13 @@ BOARD_KERNEL_CMDLINE := \
     init_on_alloc=0 \
     kfence.sample_interval=0 \
     kasan=off \
-    kernel.panic_on_rcu_stall=0 \
+    kernel.panic_on_rcu_stall=1 \
+    softlockup_panic=1 \
+    sysctl.kernel.hung_task_timeout_secs=60 \
+    sysctl.kernel.hung_task_panic=1 \
     page_alloc.shuffle=0 \
     randomize_kstack_offset=0 \
     mitigations=off \
-    nowatchdog \
     loglevel=0 \
     swinfo.fingerprint=1.0-onyx \
     mtdoops.fingerprint=1.0-onyx \
