@@ -124,9 +124,17 @@ function configure_thp()
 	# Allow all eligibe page faults to use THP
 	echo always > /sys/kernel/mm/transparent_hugepage/enabled
 	# Linux 6.8+ multi-size THP (mTHP): enable 64 KiB pages to unlock ARM64
-	# hardware CONT-PTE (16x 4K pages per TLB entry) with zero compaction stall.
+	# hardware CONT-PTE (16x 4K pages per TLB entry) with zero compaction stall,
+	# allow 16 KiB mTHP on madvise, and restrict 2 MiB THP to madvise (instead of
+	# inheriting always) to avoid mobile DRAM fragmentation and compaction stalls.
 	if [ -f /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled ]; then
 		echo always > /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled
+	fi
+	if [ -f /sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled ]; then
+		echo madvise > /sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled
+	fi
+	if [ -f /sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled ]; then
+		echo madvise > /sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled
 	fi
 	# Prevent page faults on THP-elgible VMAs from causing reclaim or compaction
 	echo never > /sys/kernel/mm/transparent_hugepage/defrag
