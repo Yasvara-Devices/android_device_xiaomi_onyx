@@ -1,0 +1,3 @@
+# Linux 7.4 netlink_xperm: ipacm queries links/addresses/neighbors via NETLINK_ROUTE
+allow hal_tetheroffload_default self:netlink_route_socket nlmsg;
+allowxperm hal_tetheroffload_default self:netlink_route_socket nlmsg { unpriv_route_socket_nlmsgs RTM_GETLINK RTM_GETNEIGH RTM_GETNEIGHTBL };
