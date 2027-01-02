@@ -301,11 +301,12 @@ on property:dev.bootcomplete=1
     #   not a bug to be fought. The kernel exports no getter for power_off_mode and
     #   no module imports one, so nothing in Linux reads it; only XBL does.
     #
-    # prepare() runs ~5s in (when UFS SCSI becomes ready) and would clobber the value,
-    # so write 1 now and start a delayed service to re-write it once prepare() is done.
+    # prepare() runs ~5s after probe (~6.5s into boot, after UFS SCSI ready) and resets
+    # power_off_mode=2 anyway. Avoid writing prematurely here before is_charger_partition_rdy
+    # is true (which fails with charger_partition_sysfs_store failed to alloc) and let the
+    # delayed set_charger_poweroff_mode service arm power_off_mode=1 cleanly after prepare().
     chown system system /sys/class/xm_power/charger/charger_partition/charger_partition_poweroffmode
     chmod 0660 /sys/class/xm_power/charger/charger_partition/charger_partition_poweroffmode
-    write /sys/class/xm_power/charger/charger_partition/charger_partition_poweroffmode 1
     chown system system /sys/class/xm_power/charger/charger_partition/charger_partition_mishow
     chmod 0660 /sys/class/xm_power/charger/charger_partition/charger_partition_mishow
     start set_charger_poweroff_mode
