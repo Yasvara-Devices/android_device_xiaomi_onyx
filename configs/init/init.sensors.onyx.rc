@@ -1,8 +1,7 @@
-# Clear ADSP sensor registry cache on every boot.
+# Clear ADSP sensor registry cache once per vendor build (not on every boot).
 # Xiaomi's cached axis mapping in /mnt/vendor/persist/sensors/registry/
 # can become stale or corrupt after ROM updates, causing rotation and
-# gyro issues. Clearing forces ADSP to re-parse from vendor JSON configs.
-on post-fs-data
-    rm /mnt/vendor/persist/sensors/registry/parsed_file_list.csv
-    rm /mnt/vendor/persist/sensors/sns_reg_version
-    exec u:r:vendor_init:s0 -- /vendor/bin/sh -c "rm -rf /mnt/vendor/persist/sensors/registry/registry/sm8735_lsm6dsv_0.json.*"
+# gyro issues. Clearing only when ro.vendor.build.date.utc changes forces
+# ADSP to re-parse after ROM updates while keeping warm cache on daily boots.
+on post-fs
+    exec u:r:vendor_init:s0 system system -- /vendor/bin/sh -c "grep -qxF ${ro.vendor.build.date.utc} /mnt/vendor/persist/sensors/registry/.build_utc 2>/dev/null || { rm -f /mnt/vendor/persist/sensors/registry/parsed_file_list.csv /mnt/vendor/persist/sensors/sns_reg_version /mnt/vendor/persist/sensors/registry/registry/sm8735_lsm6dsv_0.json.*; printf '%s\n' ${ro.vendor.build.date.utc} > /mnt/vendor/persist/sensors/registry/.build_utc; }"

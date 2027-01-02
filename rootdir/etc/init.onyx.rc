@@ -41,12 +41,6 @@ on fs
 on boot
     setprop persist.bluetooth.a2dp_offload.disabled false
 
-    # Maximize TCP 5G SA Socket Buffers (16MB)
-    write /proc/sys/net/core/rmem_max 16777216
-    write /proc/sys/net/core/wmem_max 16777216
-    write /proc/sys/net/ipv4/tcp_rmem "4096 87380 16777216"
-    write /proc/sys/net/ipv4/tcp_wmem "4096 65536 16777216"
-
     # f2fs per-IO accounting off for /data.
     #
     # system/core/rootdir/init.rc:1216 ("on boot") writes iostat_enable 1 as
@@ -311,8 +305,10 @@ on property:dev.bootcomplete=1
     chmod 0660 /sys/class/xm_power/charger/charger_partition/charger_partition_mishow
     start set_charger_poweroff_mode
 
-# Enable subsystem (ADSP/CDSP/MSS/WPSS) SSR recovery
-on property:persist.vendor.ssr.restart_level=ALL_ENABLE
+# Enable subsystem (ADSP/CDSP/MSS/WPSS) SSR recovery after boot completes.
+# Gating on sys.boot_completed=1 avoids blocking single-threaded init for ~860ms
+# in remoteproc recovery_store() -> mutex_lock(&rproc->lock) while modem boots.
+on property:sys.boot_completed=1 && property:persist.vendor.ssr.restart_level=ALL_ENABLE
     write /sys/kernel/cnss/recovery 3
     write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0/recovery enabled
     write /sys/devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc1/recovery enabled
@@ -320,7 +316,7 @@ on property:persist.vendor.ssr.restart_level=ALL_ENABLE
     write /sys/devices/platform/soc/97000000.remoteproc-wpss/remoteproc/remoteproc3/recovery enabled
 
 # Disable subsystem SSR recovery
-on property:persist.vendor.ssr.restart_level=ALL_DISABLE
+on property:sys.boot_completed=1 && property:persist.vendor.ssr.restart_level=ALL_DISABLE
     write /sys/kernel/cnss/recovery 0
     write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0/recovery disabled
     write /sys/devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc1/recovery disabled
@@ -350,14 +346,15 @@ on property:sys.boot_completed=1
     # Carrier Hotspot DPI Bypass: Lock IPv4 TTL & IPv6 Hop Limit to 64 (applied post-boot so netd does not flush it)
     exec - root root -- /system/bin/iptables -t mangle -A POSTROUTING -j TTL --ttl-set 64
     exec - root root -- /system/bin/ip6tables -t mangle -A POSTROUTING -j HL --hl-set 64
-    write /proc/sys/net/ipv4/tcp_rmem "4096 2097152 16777216"
-    write /proc/sys/net/ipv4/tcp_wmem "4096 1048576 16777216"
+    # BBRv3 + 5G NR / Wi-Fi 7 low-latency TCP tuning (small defaults prevent local bufferbloat; 16MB max preserves autotuning)
+    write /proc/sys/net/ipv4/tcp_rmem "4096 131072 16777216"
+    write /proc/sys/net/ipv4/tcp_wmem "4096 65536 16777216"
     write /proc/sys/net/core/rmem_max 16777216
     write /proc/sys/net/core/wmem_max 16777216
     write /proc/sys/net/ipv4/tcp_slow_start_after_idle 0
-    write /proc/sys/net/ipv4/tcp_notsent_lowat 131072
+    write /proc/sys/net/ipv4/tcp_notsent_lowat 16384
     write /proc/sys/net/ipv4/tcp_no_metrics_save 1
-    write /proc/sys/net/ipv4/tcp_ecn 1
+    write /proc/sys/net/ipv4/tcp_ecn 2
     write /proc/sys/net/ipv4/tcp_fastopen 3
     write /proc/sys/net/ipv4/tcp_comp_sack_delay_ns 0
     # Enable Receive Flow Steering (RFS) across all 8 cores
@@ -396,10 +393,26 @@ on property:wifi.active.interface=wlan0
 
 service cnss-daemon /system/vendor/bin/cnss-daemon -n
     override
-    class late_start
+    class hal
     user system
     group system inet net_admin wifi
     capabilities NET_ADMIN
+
+# Prevent China-only TEE & unused QTEE daemons from launching during boot only
+# to be stopped at sys.boot_completed=1 (still restartable via `start <svc>`).
+service vendor.soter /vendor/bin/hw/vendor.qti.hardware.soter-service
+    override
+    class late_start
+    user system
+    group system drmrpc
+    disabled
+
+service vendor.trustedui /vendor/bin/hw/vendor.qti.hardware.trustedui-aidl-service-qti
+    override
+    class hal
+    user system
+    group system
+    disabled
 
 service qrtr-lookup /vendor/bin/qrtr-lookup
     class core
@@ -416,10 +429,9 @@ service vendor.nv_mac /vendor/bin/nv_mac
 
 service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.xiaomi-multihal
     override
-    class hal
+    class early_hal
     user system
     group system wakelock context_hub input uhid
-    task_profiles ServiceCapacityLow
     socket audio_us_socket_1 seqpacket 0666 system system
     capabilities BLOCK_SUSPEND
     rlimit rtprio 10 10

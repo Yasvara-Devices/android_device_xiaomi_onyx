@@ -144,6 +144,9 @@
          Defaults to false since most wifi chips cannot support concurrent APF filter set needed for STA + STA-->
     <bool name="config_wifiEnableApfOnNonPrimarySta">true</bool>
 
+    <!-- Enable Dual-STA Make-Before-Break network switching (WCN7750 HAL declares {{{STA}, 2}}) -->
+    <bool name="config_wifiMultiStaNetworkSwitchingMakeBeforeBreakEnabled">true</bool>
+
     <!-- Whether to use the explicit vendor HAL API: IWifiStaIface.setRoamingState for disabling fw roaming (only needed if
          setting the bssid on the connection alone does not disable fw roaming on this chip) -->
     <bool name="config_wifiUseHalApiToDisableFwRoaming">true</bool>

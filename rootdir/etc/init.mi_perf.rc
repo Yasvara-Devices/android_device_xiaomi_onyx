@@ -3,8 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-on init
-    copy_per_line /dev/cpuctl/tasks /dev/cpuctl/system/tasks
+# NOTE: Skipping early `on init` copy_per_line /dev/cpuctl/tasks -> system/tasks.
+# All cpuctl cpu.shares and uclamp limits are only applied on sys.boot_completed=1
+# below (which already runs copy_per_line), and migrating ~500 kernel threads
+# one-by-one in `on init` stalled single-threaded init by ~240ms on every boot.
 
 on boot
     chown system system /dev/cpuset/cgroup.procs

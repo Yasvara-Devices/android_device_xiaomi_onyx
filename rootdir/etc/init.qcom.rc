@@ -104,8 +104,16 @@ on post-fs
 on early-boot
     # set RLIMIT_MEMLOCK to 64KB
     setrlimit 8 65536 65536
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qcom.early_boot.sh
+    # Native init replacement for legacy 550-line /vendor/bin/init.qcom.early_boot.sh
+    # (saves ~140-150ms synchronous shell exec before `on boot` / SurfaceFlinger).
+    write /sys/module/drm/parameters/vblankoffdelay -1
+    chown system graphics /sys/devices/virtual/hdcp/msm_hdcp/min_level_change
+    chmod 0660 /sys/devices/virtual/hdcp/msm_hdcp/min_level_change
+    setprop vendor.display.supports_background_blur 0
+    setprop persist.vendor.radio.atfwd.start true
+    setprop vendor.display.lcd_density 480
     setprop ro.sf.lcd_density ${vendor.display.lcd_density}
+    setprop ro.vendor.alarm_boot false
 
     chown system system /mnt/vendor/persist/data/pfm/licenses
     chmod 0775 /mnt/vendor/persist/data/pfm/licenses
@@ -119,6 +127,9 @@ on early-boot
     chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_3
     chown system system /mnt/vendor/persist/data/pfm/licenses/store_4
     chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_4
+
+on early-boot && property:ro.boot.alarmboot=true
+    setprop ro.vendor.alarm_boot true
 
 on boot
     chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power

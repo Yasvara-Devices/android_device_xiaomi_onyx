@@ -243,7 +243,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.xml \
     frameworks/native/data/etc/android.hardware.vulkan.level-1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-1.xml \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml \
-    frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_4.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_4.xml \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
 PRODUCT_COPY_FILES += \
@@ -545,7 +545,22 @@ PRODUCT_PACKAGES += \
     libtime_genoff_yasvara \
     libdsutils_yasvara \
     libdiag_yasvara \
+    libgpt_yasvara \
     yasvara_rild
+
+# Yasvara Spec 0 Rust Vendor Stack (Wave C — NEON128 / SD 8s Gen 4)
+# Note: libcdsprpc_yasvara + libcdsp_default_listener_yasvara are built & tested
+# in vendor/yasvara/fastrpc-lib-stack but kept opt-in until dspqueue ring support
+# lands for QNN/SNPE/EVA.
+PRODUCT_PACKAGES += \
+    vendor_modprobe_yasvara \
+    system_dlkm_modprobe_yasvara \
+    sensors.qsh_yasvara \
+    libqsh_yasvara \
+    vendor.qti.media.c2-service_yasvara \
+    android.hardware.gnss-aidl-service-qti_yasvara \
+    libadsprpc_yasvara \
+    libadsp_default_listener_yasvara
 
 PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
@@ -647,6 +662,10 @@ $(call inherit-product, vendor/yasvara/prebuilts/depth/depth.mk)
 # Touch IDC (Anti-Ghost Release)
 PRODUCT_COPY_FILES += \
     device/xiaomi/onyx/idc/NVTCapacitiveTouchScreen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/NVTCapacitiveTouchScreen.idc
+
+# Prune unused GKI system_dlkm modules at early-init (`gki.modprobe`)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/modules/system_dlkm.modules.blocklist:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/system_dlkm.modules.blocklist
 
 # SmartPA firmware dual-path (kernel firmware_class.path=/odm/firmware/o10u,
 # blobs ship at /odm/firmware/ — symlink so direct load doesn't hit -2 fallback)

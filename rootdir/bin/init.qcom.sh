@@ -435,16 +435,13 @@ esac
 retry_time=0
 while [ "$retry_time" -lt 20 ]
 do
-    log -p i -t "init.qcom.sh" "retry_time is $retry_time"
     MBNOTAPID=`getprop init.svc.vendor.mbnota`
-    log -p i -t "init.qcom.sh" "MBNOTAPID is $MBNOTAPID"
     if [ "$MBNOTAPID" == "running" ]; then
-        log -p i -t "init.qcom.sh" "process is exist"
+        log -p i -t "init.qcom.sh" "waiting for vendor.mbnota ($retry_time)"
         let retry_time++
         sleep 0.5
         continue
     else
-        log -p i -t "init.qcom.sh" "process is not exist"
         break
     fi
 done
@@ -470,6 +467,23 @@ if [ -f /data/vendor/mbnconfig/image/modem_pr/mcfg/configs/mbn_build_utc.txt ]; 
         # the group must be root, otherwise this script could not add "W" for group recursively
         chown -hR radio.root /data/vendor/modem_config/*
         log -p i -t "init.qcom.sh" "copy end"
+    fi
+elif [ -f /vendor/modem_firmware/image/modem_pr/mcfg/configs/mbn_build_utc.txt ]; then
+    # Modern modem_firmware layout (e.g. onyx/sm8735): compare mbn_build_utc.txt
+    # instead of nonexistent ver_info.txt so we skip full MBN re-copy on warm boots.
+    if [ -f /data/vendor/modem_config/mbn_build_utc.txt ]; then
+        prev_version_info=`cat /data/vendor/modem_config/mbn_build_utc.txt`
+    else
+        prev_version_info=""
+    fi
+
+    cur_version_info=`cat /vendor/modem_firmware/image/modem_pr/mcfg/configs/mbn_build_utc.txt`
+    if [ "$prev_version_info" != "$cur_version_info" ]; then
+        chmod g+w -R /data/vendor/modem_config/*
+        rm -rf /data/vendor/modem_config/*
+        cp --preserve=m -dr /vendor/modem_firmware/image/modem_pr/mcfg/configs/* /data/vendor/modem_config
+        [ -f /vendor/modem_firmware/image/modem_pr/mbn_ota.txt ] && cp --preserve=m -d /vendor/modem_firmware/image/modem_pr/mbn_ota.txt /data/vendor/modem_config/
+        chown -hR radio.root /data/vendor/modem_config/*
     fi
 else
     # for legacy design

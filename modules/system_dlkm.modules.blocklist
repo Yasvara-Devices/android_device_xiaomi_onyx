@@ -1,0 +1,98 @@
+# Yasvara onyx (SM8735) system_dlkm boot blocklist
+# Read by /vendor/bin/system_dlkm_modprobe.sh during early-init (`gki.modprobe`).
+# Keeps only modules actively used by onyx hardware/vendor_dlkm:
+#   zram, zsmalloc, rfkill, libarc4, open-dice, cctrng
+# All .ko files remain in /system_dlkm/lib/modules/ for on-demand loading.
+
+# Debug / embedded kernel headers (~4.98 MB RAM)
+blocklist kheaders
+
+# Guest VM VirtIO drivers (host onyx uses Gunyah backend, never guest VirtIO)
+blocklist virtio_blk
+blocklist virtio_console
+blocklist virtio_balloon
+blocklist virtio_pci
+blocklist virtio_pci_legacy_dev
+blocklist virtio_pci_modern_dev
+blocklist vcpu_stall_detector
+blocklist vmw_vsock_virtio_transport
+
+# Automotive CAN bus
+blocklist can
+blocklist can-dev
+blocklist can-bcm
+blocklist can-gw
+blocklist can-raw
+blocklist slcan
+blocklist vcan
+
+# IEEE 802.15.4 / 6LoWPAN (Zigbee / IoT)
+blocklist 6lowpan
+blocklist nhc_dest
+blocklist nhc_fragment
+blocklist nhc_hop
+blocklist nhc_ipv6
+blocklist nhc_mobility
+blocklist nhc_routing
+blocklist nhc_udp
+blocklist ieee802154
+blocklist ieee802154_6lowpan
+blocklist ieee802154_socket
+blocklist mac802154
+blocklist crc-ccitt
+
+# Plan 9 (9P) & NetFS
+blocklist 9pnet
+blocklist 9pnet_fd
+blocklist netfs
+
+# TIPC cluster IPC
+blocklist tipc
+blocklist tipc_diag
+
+# Legacy PPP / PPTP / L2TP dial-up & deprecated VPN protocols
+blocklist ppp_generic
+blocklist ppp_deflate
+blocklist ppp_mppe
+blocklist pppox
+blocklist pptp
+blocklist bsd_comp
+blocklist slhc
+blocklist l2tp_core
+blocklist l2tp_ppp
+
+# Linux kernel BlueZ / NFC / WWAN / GNSS stacks
+# (Android on onyx uses userspace Fluoride/GD BT HAL, /dev/nq-nci NFC, QMI/LOC)
+blocklist bluetooth
+blocklist hci_uart
+blocklist btqca
+blocklist btbcm
+blocklist btsdio
+blocklist rfcomm
+blocklist hidp
+blocklist nfc
+blocklist wwan
+blocklist gnss
+
+# Enterprise L2 / PTP / USB capture
+blocklist 8021q
+blocklist macsec
+blocklist pps_core
+blocklist ptp
+blocklist usbmon
+
+# USB-Ethernet & USB-Serial host dongle drivers (not needed at cold-boot)
+blocklist aqc111
+blocklist asix
+blocklist ax88179_178a
+blocklist cdc_eem
+blocklist cdc_ether
+blocklist cdc_ncm
+blocklist r8152
+blocklist r8153_ecm
+blocklist rtl8150
+blocklist usbnet
+blocklist mii
+blocklist cdc-acm
+blocklist ftdi_sio
+blocklist usbserial

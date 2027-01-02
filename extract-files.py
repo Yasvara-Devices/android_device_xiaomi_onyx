@@ -453,10 +453,11 @@ blob_fixups: blob_fixups_user_type = {
             '',
         ),
 
-    # Unified Pure-Hardware 1:1 THP tuning: native 240 Hz (1x) IC + THP default
-    # across all apps and games (preserving 500 ms auto-idle op_mode=2 sleep and
-    # opt-in 480 Hz super-report / mode 20000 monotone PCHIP), zero Kalman
-    # prediction/smoothing, and 2-3 px noise-floor deadzones.
+    # Deformation-Gated Kinetic Tap Lock + Pure-Hardware 1:1 THP tuning:
+    # native 240 Hz (1x) IC + THP default across all apps and games (preserving 500 ms
+    # auto-idle op_mode=2 sleep and opt-in 480 Hz super-report / mode 20000 monotone
+    # PCHIP), zero Kalman prediction/smoothing, Daily UI (18/22/34 -> 8/10/12 px) vs
+    # Game Mode (12/15/22 -> 5/6/8 px) tap lock, and 0 px moving deadzone.
     (
         'odm/firmware/o10u_nova_csot_thp_config.ini',
         'odm/firmware/o10u_nova_tm_thp_config.ini'
@@ -491,21 +492,22 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^(\s*)kalman_predict_en=1$', r'\g<1>kalman_predict_en=0')
         .regex_replace(r'(?m)^(\s*)kalman_filter_smooth_en=1$', r'\g<1>kalman_filter_smooth_en=0')
         .regex_replace(r'(?m)^(\s*)center_value=400$', r'\g<1>center_value=420')
-        .regex_replace(r'(?m)^(\s*)center_area=7$', r'\g<1>center_area=6')
-        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis=32$', r'\g<1>first_jitter_lock_dis=4')
-        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_game_mode=(?:30|20)$', r'\g<1>first_jitter_lock_dis_game_mode=4')
-        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_max=32$', r'\g<1>first_jitter_lock_dis_max=4')
-        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_min=20$', r'\g<1>first_jitter_lock_dis_min=4')
-        .regex_replace(r'(?m)^(\s*)stable_jitter_lock_dis=10$', r'\g<1>stable_jitter_lock_dis=4')
-        .regex_replace(r'(?m)^(\s*)stable_jitter_lock_dis_game_mode=10$', r'\g<1>stable_jitter_lock_dis_game_mode=4')
-        .regex_replace(r'(?m)^(\s*)big_thumb_lock_dis=75$', r'\g<1>big_thumb_lock_dis=8')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis=32$', r'\g<1>first_jitter_lock_dis=18')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_game_mode=(?:30|20)$', r'\g<1>first_jitter_lock_dis_game_mode=12')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_max=32$', r'\g<1>first_jitter_lock_dis_max=18')
+        .regex_replace(r'(?m)^(\s*)first_jitter_lock_dis_min=20$', r'\g<1>first_jitter_lock_dis_min=8')
+        .regex_replace(r'(?m)^(\s*)first_jitter_stable_frame=18$', r'\g<1>first_jitter_stable_frame=14')
+        .regex_replace(
+            r'(?m)^(\s*)first_jitter_stable_frame_game_mode=(?:36|10)$',
+            r'\g<1>first_jitter_stable_frame_game_mode=8',
+        )
+        .regex_replace(r'(?m)^(\s*)stable_jitter_lock_dis=10$', r'\g<1>stable_jitter_lock_dis=8')
+        .regex_replace(r'(?m)^(\s*)stable_jitter_lock_dis_game_mode=10$', r'\g<1>stable_jitter_lock_dis_game_mode=5')
+        .regex_replace(r'(?m)^(\s*)big_thumb_lock_dis=75$', r'\g<1>big_thumb_lock_dis=34')
+        .regex_replace(r'(?m)^(\s*)big_thumb_area_thd=23$', r'\g<1>big_thumb_area_thd=18')
         .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis=6$', r'\g<1>move_jitter_lock_dis=0')
         .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis_max=6$', r'\g<1>move_jitter_lock_dis_max=0')
         .regex_replace(r'(?m)^(\s*)move_jitter_lock_dis_min=2$', r'\g<1>move_jitter_lock_dis_min=0')
-        .regex_replace(
-            r'(?m)^(\s*)first_jitter_stable_frame_game_mode=36$',
-            r'\g<1>first_jitter_stable_frame_game_mode=18',
-        )
         .regex_replace(r'(?m)^(\s*)fod_area_overlap=40$', r'\g<1>fod_area_overlap=30')
         .regex_replace(r'(?m)^(\s*)fod_peak_thd=150$', r'\g<1>fod_peak_thd=120'),
 
